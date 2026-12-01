@@ -49,35 +49,52 @@ const kidRows=k=>Object.fromEntries(Object.entries(CHILD_SIZE[k]).map(([id,[ches
 const CHILD_DIMS={1:kidRows(1),2:kidRows(2)};
 const activeSizes=()=>CHILD_DIMS[model().kid]||sizes;
 function normalizeKidSize(){if(model().kid&&!Object.hasOwn(activeSizes(),state.size))state.size='XL';}
+// The supplied stock photo is a shape/lighting reference only. All child garment surfaces are drawn here.
+function kidCurve(a,b,c,d,n=14){return Array.from({length:n},(_,i)=>{let t=(i+1)/n,u=1-t;return [0,1].map(j=>u*u*u*a[j]+3*u*u*t*b[j]+3*u*t*t*c[j]+t*t*t*d[j]);});}
 function kidMeta(view,m=model(),cuff=state.cuff){
- const v=m.neck==='v'&&view==='front', top=12,bottom=400,cx=200,bodyW=224, neckHalf=45;
- const dip=view==='back'?27:v?91:58, neckline=Array.from({length:25},(_,i)=>{const u=-1+i/12;return [cx+u*neckHalf,top+(dip-top)*(v?1-Math.abs(u):Math.sqrt(1-u*u))];});
- const shoulder=[303,46],under=[312,142], outer=m.long?[377,349]:[363,109], inner=m.long?[cuff==='jump'?346:336,356]:[333,132], elbow=[337,161];
- const right=m.long?[shoulder,elbow,outer,inner,under]:[shoulder,outer,inner,under];
- const mir=p=>[400-p[0],p[1]], left=right.map(mir), hem=[[312,bottom],[88,bottom]];
- const outline=[...neckline,...right,...hem,...left.slice().reverse()];
- return {w:400,h:405,cx,top,bottom,bodyW,collar:dip,outline,bodyPoly:[...neckline,shoulder,under,...hem,mir(under),mir(shoulder)],sleeves:{
- '1':{top:[317,68],end:[(outer[0]+inner[0])/2,(outer[1]+inner[1])/2],poly:right},
- '-1':{top:mir([317,68]),end:mir([(outer[0]+inner[0])/2,(outer[1]+inner[1])/2]),poly:left}
- },neckline};
+ const front=view==='front',v=m.neck==='v'&&front,top=12,bottom=400,cx=200,bodyW=224;
+ const leftNeck=[145,12],rightNeck=[255,12],dip=front?(v?77:48):25;
+ const neckline=v?[leftNeck,...kidCurve(leftNeck,[151,27],[179,59],[200,dip]),...kidCurve([200,dip],[221,59],[249,27],rightNeck)]:[leftNeck,...kidCurve(leftNeck,[157,front?41:22],[179,dip],[200,dip]),...kidCurve([200,dip],[221,dip],[243,front?41:22],rightNeck)];
+ const shoulder=[302,40],under=[312,142],jump=m.long&&cuff==='jump';
+ const outer=m.long?[376,346]:[386,122],inner=m.long?[jump?348:330,354]:[312,148];
+ const outerRun=m.long?kidCurve(shoulder,[325,53],[351,164],outer):kidCurve(shoulder,[328,43],[365,91],outer);
+ const cuffRun=kidCurve(outer,[outer[0]-9,outer[1]+5],[inner[0]+11,inner[1]+3],inner);
+ const inRun=m.long?kidCurve(inner,[326,265],[326,181],under):[under];
+ const arm=[shoulder,...outerRun,...cuffRun,...inRun],mir=p=>[400-p[0],p[1]];
+ const sh=kidCurve(rightNeck,[269,19],[295,29],shoulder);
+ const flank=kidCurve(under,[310,228],[322,338],[310,393]);
+ const hem=kidCurve(flank.at(-1),[306,402.3333333333333],[94,402.3333333333333],mir(flank.at(-1)));
+ const bodyTail=[...flank,...hem,...[under,...flank.slice(0,-1)].reverse().map(mir)];
+ const outline=[...neckline,...sh,...arm.slice(1),...bodyTail,...arm.slice(0,-1).reverse().map(mir),...sh.slice(0,-1).reverse().map(mir)];
+ const sleeve=(mirror)=>{const f=mirror?mir:p=>p;return {top:f([310,55]),end:f([(outer[0]+inner[0])/2,(outer[1]+inner[1])/2]),poly:arm.map(f),cuff:[outer,...cuffRun].map(f),seam:[shoulder,...kidCurve(shoulder,[318,68],[300,103],under)].map(f)};};
+ return {w:400,h:408,cx,top,bottom,bodyW,collar:dip,outline,bodyPoly:[...neckline,...sh,...kidCurve(shoulder,[318,68],[300,103],under),...bodyTail,...kidCurve(shoulder,[318,68],[300,103],under).slice(0,-1).reverse().map(mir),mir(shoulder),...sh.slice(0,-1).reverse().map(mir)],sleeves:{'1':sleeve(false),'-1':sleeve(true)},neckline,hem:[flank.at(-1),...hem]};
 }
 const kidImages=new Map();
 function kidImage(view){
  const m=model(),key=[m.id,state.cuff,view].join('|');if(kidImages.has(key))return kidImages.get(key);
- const g=kidMeta(view),im=document.createElement('canvas');im.width=800;im.height=810;im.naturalWidth=800;im.naturalHeight=810;im.src='kid-template:'+key;
- const ctx=im.getContext('2d');ctx.scale(2,2);polygon(ctx,g.outline);const light=ctx.createLinearGradient(0,0,400,0);
- [[0,'#bec5ce'],[.32,'#e6e9ed'],[.49,'#fafbfc'],[.72,'#e8ebef'],[1,'#bec5ce']].forEach(([n,col])=>light.addColorStop(n,col));
- ctx.fillStyle=light;ctx.fill();ctx.strokeStyle='#a6b0bd';ctx.lineWidth=1.5;ctx.lineJoin='round';ctx.stroke();
- const seam=(points,w)=>{ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.lineWidth=w;ctx.stroke();};
- seam(g.neckline,3);seam([[91,395],[309,395]],1);
- for(const a of Object.values(g.sleeves)){seam([a.poly[0],a.poly.at(-1)],1);let p=a.poly.at(-3),q=a.poly.at(-2);seam([[p[0],p[1]-3],[q[0],q[1]-3]],m.long&&state.cuff==='jump'?3:1);}
- kidImages.set(key,im);return im;
+ const g=kidMeta(view),im=document.createElement('canvas');im.width=1000;im.height=1020;im.naturalWidth=1000;im.naturalHeight=1020;im.src='kid-studio:'+key;
+ const ctx=im.getContext('2d');ctx.scale(2.5,2.5);ctx.save();polygon(ctx,g.outline);ctx.clip();
+ const light=ctx.createLinearGradient(86,0,322,35);
+ [[0,'#a6a9ad'],[.11,'#d3d5d8'],[.28,'#fcfcfd'],[.53,'#f6f6f7'],[.74,'#dadcde'],[.9,'#aeb2b7'],[1,'#898e95']].forEach(([n,col])=>light.addColorStop(n,col));
+ ctx.fillStyle=light;ctx.fillRect(0,0,400,408);
+ function fold(x,y,rx,ry,angle,strength,white=false){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(rx,ry);const a=ctx.createRadialGradient(0,0,0,0,0,1),k=white?'255,255,255':'44,50,58';a.addColorStop(0,'rgba('+k+','+strength+')');a.addColorStop(.42,'rgba('+k+','+(strength*.53)+')');a.addColorStop(1,'rgba('+k+',0)');ctx.fillStyle=a;ctx.fillRect(-1,-1,2,2);ctx.restore();}
+ const front=view==='front';
+ fold(120,86,27,76,-.39,.46,true);fold(95,128,13,68,-.34,.34);fold(313,119,12,86,.22,.45);fold(296,142,22,90,.24,.37,true);
+ fold(front?256:274,233,29,166,-.08,.27);fold(front?151:165,268,39,171,.06,.58,true);
+ fold(111,277,9,105,.18,.21);fold(279,300,10,105,-.23,.20);fold(291,330,21,91,-.26,.20,true);fold(209,369,9,42,-.12,.12);
+ fold(200,g.collar+5,77,15,0,.27);
+ for(const a of Object.values(g.sleeves)){let side=a.end[0]>200?1:-1;fold((a.top[0]+a.end[0])/2,(a.top[1]+a.end[1])/2,m.long?14:22,m.long?140:47,-side*.22,side===-1?.32:.23,side===-1);if(m.long){fold(a.end[0]-side*5,a.end[1]-18,15,51,side*.24,.24);fold(a.end[0]+side*4,a.end[1]-25,10,41,-side*.1,.36,true);}}
+ const seam=(p,width,col,dy=0)=>{ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y+dy):ctx.moveTo(x,y+dy));ctx.lineWidth=width;ctx.strokeStyle=col;ctx.lineJoin='round';ctx.stroke();};
+ seam(g.neckline,13,'#aeb2b8',4);seam(g.neckline,10,'#e6e7e8',5);seam(g.neckline,1.3,'#fff',8);
+ seam(g.hem,10,'#8c949944',-4);seam(g.hem,2,'#f7f8faac',-6);
+ for(const a of Object.values(g.sleeves)){seam(a.seam,2,'#59616858');seam(a.seam,.9,'#ffffffe0',2);seam(a.cuff,m.long&&state.cuff==='jump'?10:6,'#646b7740',-3);seam(a.cuff,1.5,'#ffffffa3',-4);}
+ ctx.restore();kidImages.set(key,im);return im;
 }
 function kidGeom(view,center,scale,hem){
  const m=kidMeta(view),s=activeSizes()[state.size],sy=s[1]*2.54*PY/(m.bottom-m.top)*scale,sx=s[2]*2.54*PX/m.bodyW*scale;
  return {view,center,scale,m,sx,sy,x:center-m.cx*sx,y:hem-m.bottom*sy,hem,topY:hem-(m.bottom-m.top)*sy,collarY:hem-(m.bottom-m.collar)*sy,bodyW:m.bodyW*sx};
 }
-function kidThumb(m,back,cuff,color){const g=kidMeta(back?'back':'front',m,cuff);return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 405" role="img" aria-label="'+m.name+'"><polygon points="'+g.outline.map(p=>p.join(',')).join(' ')+'" fill="'+color+'" stroke="#93a0b2" stroke-width="4" stroke-linejoin="round"/><polyline points="'+g.neckline.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#93a0b2" stroke-width="7"/></svg>';}
+function kidThumb(m,back,cuff,color){const g=kidMeta(back?'back':'front',m,cuff);return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 408" role="img" aria-label="'+m.name+'"><polygon points="'+g.outline.map(p=>p.join(',')).join(' ')+'" fill="'+color+'" stroke="#93a0b2" stroke-width="4" stroke-linejoin="round"/><polyline points="'+g.neckline.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#93a0b2" stroke-width="7"/></svg>';}
 function saveLibraries(){libraries[state.fabric]=paletteData;try{localStorage.setItem('marwin-studio-fabric-palettes-v3',JSON.stringify(libraries))}catch{}}
 function garmentSvg(m,back=false,cuff='loose',color='#ffffff',studio=false){
  if(m.kid)return kidThumb(m,back,cuff,color);
