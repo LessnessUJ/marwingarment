@@ -51,12 +51,15 @@ const CHILD_WIDTH_SCALE=.90;
 const kidRows=k=>Object.fromEntries(Object.entries(CHILD_SIZE[k]).map(([id,[chest,length]])=>{const adjusted=+(chest*CHILD_WIDTH_SCALE).toFixed(1);return [id,[adjusted,length,adjusted/2,+(adjusted*1.27).toFixed(2)]];}));
 const CHILD_DIMS={1:kidRows(1),2:kidRows(2)};
 // Polo has a separate chart and photograph for each length/finish combination.
-const POLO_SIZE={'SS':[33,34,25],'S':[35,36,26],'M':[37,38,27],'L':[39,40,28],'Free Size':[41,42,29],'XL':[43,44,29],'2XL':[47,48,30],'3XL':[51,52,31],'4XL':[55,56,32],'5XL':[59,60,32],'6XL':[63,64,32]};
-const POLO_DIMS=Object.fromEntries(Object.entries(POLO_SIZE).map(([k,[a,b,length]])=>{const mid=(a+b)/2;return [k,[mid,length,mid/2,+(mid*1.27).toFixed(2)]];}));
+// L body is narrowed 10% from the previous chart's L midpoint. Trim is preserved at the old L scale.
+const POLO_ORIGINAL_L_CHEST=39.5,POLO_ORIGINAL_L_LENGTH=28;
+const POLO_L_CHEST=POLO_ORIGINAL_L_CHEST*.9;
+const POLO_STEPS=[['SS',-3,-3],['S',-2,-2],['M',-1,-1],['L',0,0],['Free Size',.5,.5],['XL',1,1],['2XL',2,2],['3XL',3,2],['4XL',4,2],['5XL',5,2],['6XL',6,2]];
+const POLO_DIMS=Object.fromEntries(POLO_STEPS.map(([k,step,len])=>{const chest=+(POLO_L_CHEST+step*2).toFixed(2);return [k,[chest,POLO_ORIGINAL_L_LENGTH+len,chest/2,+(chest*1.27).toFixed(2)]];}));
 const isPoloPhoto=()=>!!model().poloPhoto;
-const poloChestText=()=>POLO_SIZE[state.size].slice(0,2).join('–');
-const poloImages={},poloThumbs=new Map();
-function poloPhotoMeta(view,m=model()){
+const poloChestText=()=>POLO_DIMS[state.size][0];
+const poloImages={},poloThumbs=new Map(),poloFitted=new Map();
+function poloRawMeta(view,m=model()){
  const back=view==='back',rib=m.poloPhoto.endsWith('rib'),long=m.long,cx=back?486:538, dx=cx-538,top=133,bottom=1307,bodyW=572,collar=back?145:236;
  const q=p=>[p[0]+dx,p[1]],flip=p=>[1076-p[0],p[1]];
  const cap=[908,226],under=[822,542];
@@ -70,7 +73,42 @@ function poloPhotoMeta(view,m=model()){
  const sleeve=sign=>{const map=p=>q(sign===1?p:flip(p));return {top:map(cap),end:map([(end[0]+inner[0])/2,(end[1]+inner[1])/2]),poly:arm.map(map),outer:rail.map(map)};};
  return {w:1024,h:1365,cx,top,bottom,bodyW,collar,outline,bodyPoly,sleeves:{'1':sleeve(1),'-1':sleeve(-1)}};
 }
-function poloPhotoView(view){return poloImages[model().poloPhoto]?.[view];}
+// Use the same protected-trim warp for raster, clip polygons and sleeve guides.
+function poloWarp(m,s){
+ const rx=POLO_ORIGINAL_L_CHEST/s[0],ry=POLO_ORIGINAL_L_LENGTH/s[1],lockY=454,fadeY=560,radius=184;
+ const yLock=m.top+(lockY-m.top)*ry;
+ const Y=y=>y<=lockY?m.top+(y-m.top)*ry:yLock+(y-lockY)*(m.bottom-yLock)/(m.bottom-lockY);
+ function X(x,y){
+  let t=Math.max(0,Math.min(1,(y-lockY)/(fadeY-lockY)));t=t*t*(3-2*t);
+  const r=1+(rx-1)*(1-t),a=m.cx-radius,b=m.cx+radius,A=m.cx-radius*r,B=m.cx+radius*r;
+  return x<a?x*A/a:x>b?B+(x-b)*(m.w-B)/(m.w-b):m.cx+(x-m.cx)*r;
+ }
+ return {X,Y,lockY,fadeY,radius};
+}
+function poloPhotoMeta(view,m=model(),size=state.size){
+ const raw=poloRawMeta(view,m),{X,Y}=poloWarp(raw,POLO_DIMS[size]),p=([x,y])=>[X(x,y),Y(y)];
+ const sleeves=Object.fromEntries(Object.entries(raw.sleeves).map(([key,a])=>[key,{top:p(a.top),end:p(a.end),poly:a.poly.map(p),outer:a.outer.map(p)}]));
+ return {...raw,collar:Y(raw.collar),outline:raw.outline.map(p),bodyPoly:raw.bodyPoly.map(p),sleeves};
+}
+function poloFittedPhoto(m,view,size){
+ const im=poloImages[m.poloPhoto]?.[view];if(!im)return;
+ const key=m.poloPhoto+'|'+view+'|'+size;if(poloFitted.has(key))return poloFitted.get(key);
+ const raw=poloRawMeta(view,m),{X,Y,lockY,fadeY,radius}=poloWarp(raw,POLO_DIMS[size]);
+ const cv=document.createElement('canvas');cv.width=raw.w;cv.height=raw.h;cv.naturalWidth=raw.w;cv.naturalHeight=raw.h;cv.src='polo-fitted:'+key;
+ const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ const segments=[0,raw.cx-radius,raw.cx+radius,raw.w],rows=[0,lockY];
+ for(let y=lockY+3;y<fadeY;y+=3)rows.push(y);
+ rows.push(fadeY,raw.h);
+ for(let j=1;j<rows.length;j++){
+  const a=rows[j-1],b=rows[j],mid=(a+b)/2,dy=Y(a),dh=Y(b)-dy;
+  for(let i=1;i<segments.length;i++){const l=segments[i-1],r=segments[i],dx=X(l,mid),dw=X(r,mid)-dx;
+   ctx.drawImage(im,l,a,r-l,b-a,dx,dy,dw,dh);
+  }
+ }
+ if(poloFitted.size>=12)poloFitted.delete(poloFitted.keys().next().value);poloFitted.set(key,cv);return cv;
+}
+function poloPhotoView(view){return poloFittedPhoto(model(),view,state.size);}
+
 function startPoloReferences(){
  const variants=['short-open','short-rib','long-open','long-rib'];
  const pending=variants.map(async key=>{
@@ -88,17 +126,17 @@ function startPoloReferences(){
  return Promise.all(pending);
 }
 function poloGeom(view,center,scale,hem){
- const m=poloPhotoMeta(view),s=activeSizes()[state.size],f=POLO_DIMS['Free Size'];
+ const m=poloPhotoMeta(view),s=activeSizes()[state.size],f=POLO_DIMS.L;
  const sx=f[2]*2.54*PX/m.bodyW*scale*s[2]/f[2],sy=f[1]*2.54*PY/(m.bottom-m.top)*scale*s[1]/f[1];
  return {view,center,scale,m,sx,sy,x:center-m.cx*sx,y:hem-m.bottom*sy,hem,topY:hem-(m.bottom-m.top)*sy,collarY:hem-(m.bottom-m.collar)*sy,bodyW:m.bodyW*sx};
 }
 function poloPreviewThumb(m){
- const key=m.poloPhoto,im=poloImages[key]?.front;if(!im)return garmentSvg(m,false,key.endsWith('rib')?'jump':'loose','#ffffff');
- if(!poloThumbs.has(key)){const cv=document.createElement('canvas');cv.width=192;cv.height=210;const fit=Math.min(186/im.width,204/im.height),w=im.width*fit,h=im.height*fit;cv.getContext('2d').drawImage(im,(192-w)/2,(210-h)/2,w,h);poloThumbs.set(key,cv.toDataURL('image/png'));}
+ const key=m.poloPhoto,im=poloFittedPhoto(m,'front','L');if(!im)return garmentSvg(m,false,key.endsWith('rib')?'jump':'loose','#ffffff');
+ if(!poloThumbs.has(key)){const cv=document.createElement('canvas');cv.width=192;cv.height=210;const raw=poloRawMeta('front',m),s=POLO_DIMS.L,sx=s[2]*PX/raw.bodyW,sy=s[1]*PY/(raw.bottom-raw.top),fit=Math.min(186/(im.width*sx),204/(im.height*sy)),w=im.width*sx*fit,h=im.height*sy*fit;cv.getContext('2d').drawImage(im,(192-w)/2,(210-h)/2,w,h);poloThumbs.set(key,cv.toDataURL('image/png'));}
  return '<img src="'+poloThumbs.get(key)+'" alt="'+m.name+'" style="display:block;width:88%;height:88%;object-fit:contain">';
 }
 const activeSizes=()=>isPoloPhoto()?POLO_DIMS:CHILD_DIMS[model().kid]||sizes;
-function normalizeKidSize(){if(isPoloPhoto()){if(!Object.hasOwn(POLO_DIMS,state.size))state.size='Free Size';state.cuff=model().poloPhoto.endsWith('rib')?'jump':'loose';return;}if(!model().kid){if(!Object.hasOwn(sizes,state.size))state.size='L';return;}if(!Object.hasOwn(activeSizes(),state.size))state.size='XL';if(state.cuff!=='loose')state.cuff='loose';}
+function normalizeKidSize(){if(isPoloPhoto()){if(!Object.hasOwn(POLO_DIMS,state.size))state.size='L';state.cuff=model().poloPhoto.endsWith('rib')?'jump':'loose';return;}if(!model().kid){if(!Object.hasOwn(sizes,state.size))state.size='L';return;}if(!Object.hasOwn(activeSizes(),state.size))state.size='XL';if(state.cuff!=='loose')state.cuff='loose';}
 // The supplied stock photo is a shape/lighting reference only. All child garment surfaces are drawn here.
 function kidCurve(a,b,c,d,n=14){return Array.from({length:n},(_,i)=>{let t=(i+1)/n,u=1-t;return [0,1].map(j=>u*u*u*a[j]+3*u*u*t*b[j]+3*u*t*t*c[j]+t*t*t*d[j]);});}
 function kidMeta(view,m=model(),cuff=state.cuff){
@@ -240,7 +278,7 @@ function modelPreviewThumb(m,cuff='loose'){
  return '<img src="'+uri+'" alt="'+m.name+'" style="display:block;width:88%;height:88%;object-fit:contain">';
 }
 function listModels(){ $('modelFilters').innerHTML=GROUPS.map(([id,name])=>`<button data-filter="${id}" class="${modelFilter===id?'active':''}">${name}</button>`).join('');$('modelList').innerHTML=MODELS.filter(m=>modelFilter==='all'||(modelFilter==='long'?m.long:m.group===modelFilter)).map(m=>`<button data-model="${m.id}" class="model-card ${state.model===m.id?'chosen':''}"><span class="card-art">${modelPreviewThumb(m,m.long?state.cuff:'loose')}</span><strong>${m.name}</strong><span class="size-status ${approvedSizeLabel(m)?'approved-size':'beta-test'}">${approvedSizeLabel(m)?'✓ Approved Size':'BETA TEST'}</span><small class="${(m.kid||m.poloPhoto||liveModel(m.id))?'model-ready':'model-pending'}">${m.kid?'โมเดลตามตารางไซส์เด็ก':m.poloPhoto?'ภาพพรีวิว 2D · สาบ 3 เม็ด':hasAdultPhotoPreview(m)?'ภาพพรีวิว 2D':liveModel(m.id)?(m.long?'ภาพจำลอง SVG':'ต้นแบบพร้อมใช้งาน'):'ภาพร่าง · รอแพทเทิร์น'}</small></button>`).join('');}
-$('chooseModel').onclick=()=>{modelFilter='all';listModels();$('modelDialog').showModal()};$('closeModels').onclick=()=>$('modelDialog').close();$('modelDialog').addEventListener('click',e=>{if(e.target===$('modelDialog'))$('modelDialog').close()});$('modelFilters').onclick=e=>{let f=e.target.dataset.filter;if(f){modelFilter=f;listModels()}};$('modelList').onclick=e=>{let m=e.target.closest('[data-model]');if(!m)return;let wasKid=!!model().kid,wasPolo=isPoloPhoto();state.model=m.dataset.model;if(model().kid&&!wasKid)state.size='L';if(isPoloPhoto()&&!wasPolo)state.size='Free Size';state.cuff='loose';normalizeKidSize();$('modelDialog').close();ui();status(ready()?'ต้นแบบ '+model().name+' พร้อมใช้งาน':'เลือกทรงเสื้อแล้ว · ภาพร่างรอแพทเทิร์นจริง')};
+$('chooseModel').onclick=()=>{modelFilter='all';listModels();$('modelDialog').showModal()};$('closeModels').onclick=()=>$('modelDialog').close();$('modelDialog').addEventListener('click',e=>{if(e.target===$('modelDialog'))$('modelDialog').close()});$('modelFilters').onclick=e=>{let f=e.target.dataset.filter;if(f){modelFilter=f;listModels()}};$('modelList').onclick=e=>{let m=e.target.closest('[data-model]');if(!m)return;let wasKid=!!model().kid,wasPolo=isPoloPhoto();state.model=m.dataset.model;if(model().kid&&!wasKid)state.size='L';if(isPoloPhoto()&&!wasPolo)state.size='L';state.cuff='loose';normalizeKidSize();$('modelDialog').close();ui();status(ready()?'ต้นแบบ '+model().name+' พร้อมใช้งาน':'เลือกทรงเสื้อแล้ว · ภาพร่างรอแพทเทิร์นจริง')};
 $('cuffs').onclick=e=>{if(e.target.dataset.cuff&&!model().kid){state.cuff=e.target.dataset.cuff;if(isPoloPhoto())state.model=(model().long?'polo-long':'polo-short')+(state.cuff==='jump'?'-rib':'');ui();status(ready()?'ปรับปลายแขน'+(state.cuff==='jump'?'จั๊มป์':'ปล่อย')+'แล้ว':'แสดงภาพร่างปลายแขนจั๊มป์')}};
 $('fabrics').onclick=e=>{let f=e.target.dataset.fabric;if(!f||f===state.fabric)return;saveLibraries();state.fabric=f;paletteData=libraries[f];$('colorSearch').value='';let c=paletteData.find(c=>c.hex.toLowerCase()==='#ffffff')||paletteData[0];if(c){state.color=c.hex;state.colorCode=c.code;state.colorName=c.name;$('code').value=c.code+' '+c.name}else{state.color='#ffffff';state.colorCode='CUSTOM';state.colorName='สีตัวอย่าง';$('code').value='CUSTOM #ffffff'}ui();status('สลับฐานสี '+(f==='knit'?'ผ้ายืด':'ผ้าจุติ'))};
 function updateV3(){let m=model(),r=ready(),fabric=state.fabric==='pique'?'ผ้าจุติ':'ผ้ายืด',cuff=state.cuff==='jump'?'จั๊มป์':'ปล่อย';const modelDesc={
@@ -249,7 +287,7 @@ function updateV3(){let m=model(),r=ready(),fabric=state.fabric==='pique'?'ผ�
 'crew-long':'คอกลมแขนยาว · ปลายแขน'+cuff,
 'v-long':'คอวีแขนยาว · ปลายแขน'+cuff,
 'polo-long':'โปโลแขนยาว 3 กระดุม · ปลายแขน'+cuff
-};$('modelThumb').innerHTML=modelPreviewThumb(m,state.cuff);$('modelName').textContent=m.name;$('modelSub').textContent=r?((m.kid?'ภาพต้นแบบเด็กไซส์ L · Approved Size · ':m.poloPhoto?'ภาพต้นแบบโปโล · BETA TEST · ':isLongReference()?'ภาพต้นแบบจริง · Approved Size · ':model().long?'ภาพจำลอง SVG · ':'')+(modelDesc[state.model]||'ต้นแบบพร้อมใช้งาน')):'ภาพร่าง · รอแพทเทิร์น';$('workspaceTitle').textContent=m.name;$('workspaceSub').textContent=(r?'SIZE '+state.size:'รอขนาดแพทเทิร์น')+' · '+fabric+' · ปลายแขน'+cuff;$('modelMode').textContent=r?(m.kid?'● MOCKUP เด็ก · Approved Size':m.poloPhoto?'● MOCKUP โปโล · BETA TEST':isLongReference()?'● MOCKUP ภาพจริง · Approved Size':model().long?'● MOCKUP ทดลอง (SVG)':'● MOCKUP พร้อมใช้งาน'):'● ภาพร่างทรงเสื้อ';$('modelMode').classList.toggle('draft',!r);$('fabricName').textContent=fabric;document.querySelectorAll('[data-fabric]').forEach(b=>b.classList.toggle('active',b.dataset.fabric===state.fabric));document.querySelectorAll('[data-cuff]').forEach(b=>{b.disabled=!!m.kid&&b.dataset.cuff!=='loose';b.classList.toggle('active',b.dataset.cuff===state.cuff);});$('paletteSource').textContent=state.fabric==='knit'?'ฐานเดิม: กู้คืน 78/91 รหัส · HEX โดยประมาณ':'ฐานเดิมระบุ 35 รหัส · รอนำเข้ารายการจริง ไม่ใช้สีผ้ายืดปะปน';$('canvas').style.display=r?'block':'none';$('draftPreview').hidden=r;$('draftLock').hidden=r;$('previewNote').textContent=r?(m.kid?'ภาพต้นแบบไซส์ L · หน้ากว้างลด 10% จากตารางเด็ก · ความยาวเดิมตามตาราง · ขนาดแขนโดยประมาณ':state.model==='v-short'?'คอวีอ้างอิงภาพตัวอย่าง · ลำตัว/แขนและสเกลมาตรฐานเดิม · ระยะหน้า/หลังรวมซกคอ 2.3 cm':isLongReference()?'ภาพต้นแบบแขนยาวจริง · สัดส่วน L ตามภาพ · ขนาดแขนเป็นค่าประมาณ · ระยะหน้า/หลังรวมซกคอ 2.3 cm':m.poloPhoto?'โปโลสาบยาว 3 เม็ด · ใช้ค่ากลางช่วงรอบอกจัดสเกลภาพ · ความยาวตามตาราง · ขนาดแขนโดยประมาณ':'แพทเทิร์น 2D ใช้ขนาดจริง (cm) · Mockup 2.5D มาตรฐานเดิม · ระยะหน้า/หลังวัดจากขอบบนรวมซกคอ 2.3 cm · ตารางงานพิมพ์อ้างอิง Artwork จริง'):'ภาพร่างเพื่อพิจารณารูปทรงเท่านั้น · ไม่ใช้ขนาดหรือแพทเทิร์นของเสื้อคอกลมแทน';if(!r){$('stage').style.aspectRatio='8 / 5';$('stage').style.width='100%';$('draftFront').innerHTML=garmentSvg(m,false,state.cuff,state.color)+'<span class="caption">FRONT</span>';$('draftBack').innerHTML=garmentSvg(m,true,state.cuff,state.color)+'<span class="caption">BACK</span>';if(!m.poloPhoto)$('spec').innerHTML='<span style="grid-column:1/-1">รอ Size Spec ของทรงนี้</span>';$('footSize').textContent='V-NECK / PRINT SPEC';}document.querySelectorAll('#sizes button,[data-view],#guide,#fit,#zoomout,#zoomin').forEach(b=>b.disabled=!r);for(let id of ['artworkSection','positionSection']){$(id).classList.toggle('draft-gate',!r);$(id).inert=!r}for(let id of ['files','render','render2','quickArtwork'])$(id).disabled=!r||busy;}
+};$('modelThumb').innerHTML=modelPreviewThumb(m,state.cuff);$('modelName').textContent=m.name;$('modelSub').textContent=r?((m.kid?'ภาพต้นแบบเด็กไซส์ L · Approved Size · ':m.poloPhoto?'ภาพต้นแบบโปโล · BETA TEST · ':isLongReference()?'ภาพต้นแบบจริง · Approved Size · ':model().long?'ภาพจำลอง SVG · ':'')+(modelDesc[state.model]||'ต้นแบบพร้อมใช้งาน')):'ภาพร่าง · รอแพทเทิร์น';$('workspaceTitle').textContent=m.name;$('workspaceSub').textContent=(r?'SIZE '+state.size:'รอขนาดแพทเทิร์น')+' · '+fabric+' · ปลายแขน'+cuff;$('modelMode').textContent=r?(m.kid?'● MOCKUP เด็ก · Approved Size':m.poloPhoto?'● MOCKUP โปโล · BETA TEST':isLongReference()?'● MOCKUP ภาพจริง · Approved Size':model().long?'● MOCKUP ทดลอง (SVG)':'● MOCKUP พร้อมใช้งาน'):'● ภาพร่างทรงเสื้อ';$('modelMode').classList.toggle('draft',!r);$('fabricName').textContent=fabric;document.querySelectorAll('[data-fabric]').forEach(b=>b.classList.toggle('active',b.dataset.fabric===state.fabric));document.querySelectorAll('[data-cuff]').forEach(b=>{b.disabled=!!m.kid&&b.dataset.cuff!=='loose';b.classList.toggle('active',b.dataset.cuff===state.cuff);});$('paletteSource').textContent=state.fabric==='knit'?'ฐานเดิม: กู้คืน 78/91 รหัส · HEX โดยประมาณ':'ฐานเดิมระบุ 35 รหัส · รอนำเข้ารายการจริง ไม่ใช้สีผ้ายืดปะปน';$('canvas').style.display=r?'block':'none';$('draftPreview').hidden=r;$('draftLock').hidden=r;$('previewNote').textContent=r?(m.kid?'ภาพต้นแบบไซส์ L · หน้ากว้างลด 10% จากตารางเด็ก · ความยาวเดิมตามตาราง · ขนาดแขนโดยประมาณ':state.model==='v-short'?'คอวีอ้างอิงภาพตัวอย่าง · ลำตัว/แขนและสเกลมาตรฐานเดิม · ระยะหน้า/หลังรวมซกคอ 2.3 cm':isLongReference()?'ภาพต้นแบบแขนยาวจริง · สัดส่วน L ตามภาพ · ขนาดแขนเป็นค่าประมาณ · ระยะหน้า/หลังรวมซกคอ 2.3 cm':m.poloPhoto?'โปโลสาบยาว 3 เม็ด · ตั้งต้นไซส์ L ลดหน้ากว้าง 10% · ปกและสาบขนาดเดิม · ตั้งแต่ 3XL เพิ่มรอบอกอย่างเดียว':'แพทเทิร์น 2D ใช้ขนาดจริง (cm) · Mockup 2.5D มาตรฐานเดิม · ระยะหน้า/หลังวัดจากขอบบนรวมซกคอ 2.3 cm · ตารางงานพิมพ์อ้างอิง Artwork จริง'):'ภาพร่างเพื่อพิจารณารูปทรงเท่านั้น · ไม่ใช้ขนาดหรือแพทเทิร์นของเสื้อคอกลมแทน';if(!r){$('stage').style.aspectRatio='8 / 5';$('stage').style.width='100%';$('draftFront').innerHTML=garmentSvg(m,false,state.cuff,state.color)+'<span class="caption">FRONT</span>';$('draftBack').innerHTML=garmentSvg(m,true,state.cuff,state.color)+'<span class="caption">BACK</span>';if(!m.poloPhoto)$('spec').innerHTML='<span style="grid-column:1/-1">รอ Size Spec ของทรงนี้</span>';$('footSize').textContent='V-NECK / PRINT SPEC';}document.querySelectorAll('#sizes button,[data-view],#guide,#fit,#zoomout,#zoomin').forEach(b=>b.disabled=!r);for(let id of ['artworkSection','positionSection']){$(id).classList.toggle('draft-gate',!r);$(id).inert=!r}for(let id of ['files','render','render2','quickArtwork'])$(id).disabled=!r||busy;}
 function num(v,d=0){return Number.isFinite(+v)?+v:d}function safe(s){return String(s).replace(/[<>"&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;','&':'&amp;'}[c]))}function status(s){$('status').textContent=s}function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}function getLayer(){return state.layers.find(l=>l.id===state.selected)}function imgLoad(url){return new Promise((r,j)=>{let im=new Image();im.onload=()=>r(im);im.onerror=j;im.src=url})}function readFile(f){return new Promise((r,j)=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(f)})}
 function validHex(v){return /^#[0-9a-f]{6}$/i.test(v||'')}
 function selectColor(c){state.color=c.hex;state.colorCode=c.code;state.colorName=c.name;$('code').value=c.code+' '+c.name;ui();status('เลือกสี '+c.code+' '+c.name+' · เฉดจำลอง')}
