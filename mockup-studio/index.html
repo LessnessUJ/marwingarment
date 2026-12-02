@@ -812,7 +812,81 @@ function pieceSleeveTrace(ctx,im,g,base,sign){
  for(let y=y0+2;y<h;y+=3){let f=Math.min(1,(y-y0)/Math.max(6,h*.025));const nearby=[-6,-3,0,3,6].map(o=>scan(Math.max(y0,Math.min(h-1,y+o)))).sort((a,b)=>a-b);ctx.lineTo(d[0]+(nearby[2]-d[0])*f,y);}
  ctx.lineTo(left?-2:w+2,h+2);ctx.closePath();
 }
+
+const vShortSeams={
+ S:[.500,.363,.640,.034,.163,.343,.666,.041,.188,.052,.041],
+ M:[.493,.372,.628,.031,.148,.344,.655,.036,.177,.051,.038],
+ L:[.500,.374,.629,.031,.143,.344,.656,.036,.174,.050,.038],
+ XL:[.500,.382,.627,.034,.144,.353,.654,.040,.174,.050,.041],
+ '2XL':[.498,.380,.626,.034,.144,.352,.650,.041,.175,.051,.041],
+ '3XL':[.505,.387,.628,.029,.136,.357,.653,.036,.165,.044,.035]
+};
+const vNeckInnerEdges={"S-v":[[[0.369,0.054],[0.379,0.065],[0.396,0.084],[0.42,0.106],[0.45,0.128],[0.476,0.146]],[[0.525,0.145],[0.551,0.125],[0.582,0.101],[0.606,0.075],[0.623,0.059],[0.634,0.045]]],"M-v":[[[0.378,0.041],[0.386,0.052],[0.401,0.067],[0.422,0.091],[0.449,0.112],[0.472,0.129]],[[0.517,0.132],[0.542,0.115],[0.572,0.093],[0.596,0.073],[0.612,0.058],[0.622,0.047]]],"L-v":[[[0.38,0.042],[0.389,0.052],[0.404,0.068],[0.426,0.087],[0.454,0.109],[0.478,0.127]],[[0.523,0.126],[0.547,0.109],[0.576,0.087],[0.598,0.066],[0.614,0.051],[0.623,0.04]]],"XL-v":[[[0.387,0.037],[0.396,0.048],[0.41,0.064],[0.431,0.088],[0.457,0.111],[0.479,0.127]],[[0.523,0.129],[0.546,0.111],[0.574,0.088],[0.596,0.067],[0.612,0.05],[0.621,0.039]]],"2XL-v":[[[0.385,0.03],[0.394,0.047],[0.408,0.061],[0.429,0.085],[0.455,0.107],[0.477,0.124]],[[0.521,0.128],[0.545,0.111],[0.573,0.09],[0.595,0.071],[0.611,0.054],[0.62,0.042]]],"3XL-v":[[[0.392,0.042],[0.401,0.05],[0.415,0.063],[0.436,0.084],[0.462,0.107],[0.484,0.124]],[[0.527,0.114],[0.55,0.097],[0.577,0.076],[0.598,0.056],[0.613,0.04],[0.622,0.022]]],"v-long-loose-front":[[[0.386,0.041],[0.394,0.056],[0.409,0.073],[0.43,0.093],[0.457,0.113],[0.48,0.129]],[[0.523,0.127],[0.547,0.112],[0.574,0.09],[0.596,0.067],[0.611,0.049],[0.62,0.032]]],"v-long-jump-front":[[[0.39,0.043],[0.398,0.057],[0.413,0.074],[0.434,0.093],[0.461,0.113],[0.484,0.128]],[[0.527,0.127],[0.55,0.111],[0.577,0.088],[0.598,0.067],[0.613,0.049],[0.622,0.032]]],"kids-v-short":[[[0.376,0.14],[0.386,0.154],[0.404,0.17],[0.429,0.188],[0.461,0.207],[0.488,0.222]],[[0.541,0.225],[0.569,0.21],[0.602,0.19],[0.628,0.173],[0.646,0.157],[0.657,0.145]]],"kids-v-long":[[[0.377,0.139],[0.388,0.149],[0.405,0.162],[0.43,0.177],[0.462,0.192],[0.489,0.202]],[[0.539,0.206],[0.565,0.197],[0.597,0.183],[0.621,0.168],[0.638,0.155],[0.649,0.146]]]};
+function pieceVNeckTrace(ctx,g,w,h){
+ const m=g.m,kid=!!model().kid,back=g.view==='back',long=model().long,jump=state.cuff==='jump';
+ const P=([x,y])=>[x*w,y*h];
+ const move=(x,y)=>ctx.moveTo(...P([x,y])),line=(x,y)=>ctx.lineTo(...P([x,y]));
+ const curve=(a,b,c)=>ctx.bezierCurveTo(...P(a),...P(b),...P(c));
+ ctx.beginPath();
+ if(back){
+  // Back is a shallow, closed strip on the actual photo, not the front's V.
+  let left,right,edge,bottom;
+  if(kid&&m.w===400){left=.355;right=.645;edge=.031;bottom=.076;}
+  else if(kid){left=.338;right=.631;edge=.129;bottom=.151;}
+  else if(long){left=.382;right=.634;edge=.023;bottom=jump?.039:.041;}
+  else {const cx=m.cx/m.w;left=cx-.145;right=cx+.145;edge=m.top/m.h+.017;bottom=(m.collar-4)/m.h;}
+  move(left,edge);
+  curve([left+.038,bottom-.004],[right-.038,bottom-.004],[right,edge]);
+  line(right,0);line(left,0);ctx.closePath();
+  return;
+ }
+ let seams=vShortSeams[state.size]||vShortSeams.L;
+ if(kid){
+  seams=m.w===400?[.5,.372,.628,.034,.187,.354,.646,.039,.217,.042,.036]:
+   long?[.514,.371,.655,.134,.215,.347,.672,.141,.246,.160,.144]:
+        [.514,.369,.664,.138,.233,.345,.685,.143,.264,.162,.146];
+ }else if(long){
+  seams=jump?[.505,.384,.628,.024,.141,.356,.656,.026,.177,.039,.030]:
+             [.501,.380,.626,.026,.142,.350,.654,.028,.177,.041,.033];
+ }
+ const [cx,li,ri,innerSide,innerTip,lo,ro,outerSide,outerTip,rearMid,rearSide]=seams;
+ const V=(l,r,side,tip,tension)=>{
+  const d=tip-side;
+  move(l,side);
+  curve([l+.001,side+d*.34],[cx-(cx-l)*.40,tip-d*tension],[cx,tip]);
+  curve([cx+(r-cx)*.40,tip-d*tension],[r-.001,side+d*.34],[r,side]);
+ };
+ // Each band follows its own fabric edge; an even/odd interior cutout leaves the
+ // recessed body fabric untouched while coloring the thin rear binding above it.
+ V(lo,ro,outerSide,outerTip,.245);
+ line(ro-.013,0);line(lo+.013,0);ctx.closePath();
+ const seamKey=kid?(m.w===400?'':long?'kids-v-long':'kids-v-short'):long?(jump?'v-long-jump-front':'v-long-loose-front'):state.size+'-v';
+ const samples=vNeckInnerEdges[seamKey];
+ if(samples){
+  const shoulder=(p,r)=>[p,Math.min(innerSide,r[1]-.004)];
+  const startL=shoulder(li,samples[0][0]),startR=shoulder(ri,samples[1].at(-1));
+  const tip=seamKey==='3XL-v'?.128:seamKey==='2XL-v'?.140:innerTip;
+  const points=[startL,...samples[0],[cx,tip],...samples[1],startR];
+  move(...startL);
+  for(let i=0;i<points.length-1;i++){
+   const p=points[Math.max(0,i-1)],a=points[i],b=points[i+1],q=points[Math.min(points.length-1,i+2)];
+   const yMin=Math.min(a[1],b[1]),yMax=Math.max(a[1],b[1]),clamp=y=>Math.min(yMax,Math.max(yMin,y));
+   const mid=(a[0]+b[0])/2;
+   const tipIndex=samples[0].length+1;
+   const c1=i===tipIndex?[a[0]+(b[0]-a[0])/3,a[1]+(b[1]-a[1])/3]:[Math.min(mid,a[0]+(b[0]-p[0])/6),clamp(a[1]+(b[1]-p[1])/6)];
+   const c2=i+1===tipIndex?[b[0]-(b[0]-a[0])/3,b[1]-(b[1]-a[1])/3]:[Math.max(mid,b[0]-(q[0]-a[0])/6),clamp(b[1]-(q[1]-a[1])/6)];
+   curve(c1,c2,b);
+  }
+ }else V(li,ri,innerSide,innerTip,kid?.275:.285);
+ const rearControl=rearSide+(rearMid-rearSide)*4/3;
+ curve([ri-.012,rearSide],[ri-.015,rearSide],[ri-.022,rearSide]);
+ curve([ri-.075,rearControl],[li+.075,rearControl],[li+.022,rearSide]);
+ curve([li+.015,rearSide],[li+.012,rearSide],[li,innerSide]);
+ ctx.closePath();
+}
+
 function pieceNeckTrace(ctx,g,w,h){
+ if(model().neck==='v')return pieceVNeckTrace(ctx,g,w,h);
  const m=g.m,back=g.view==='back',kid=!!model().kid,long=model().long,kind=model().neck,fallback=kid&&m.w===400;
  const cx=(state.model==='v-short'&&!back?V_NECK_META[state.size].center:m.cx)/m.w;
  let outer=kind==='v'&&!back,dx=kid?(fallback?.147:.151):long?.135:.137;
@@ -840,7 +914,7 @@ function garmentFabric(im,g){
  const memo=[body,...key].join('|'),old=pieceCompositeCache.get(im);if(old?.key===memo)return old.canvas;
  const canvas=document.createElement('canvas');canvas.width=base.width;canvas.height=base.height;
  const ctx=canvas.getContext('2d');ctx.drawImage(base,0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='source-atop';
- const overlay=(color,trace)=>{if(color===body)return;ctx.save();trace(ctx);ctx.clip();ctx.drawImage(fabricCanvas(im,color),0,0);ctx.restore();};
+ const overlay=(color,trace)=>{if(color===body)return;ctx.save();trace(ctx);ctx.clip('evenodd');ctx.drawImage(fabricCanvas(im,color),0,0);ctx.restore();};
  for(const sign of [-1,1]){
   const part=(g.view==='front'?sign===1:sign===-1)?'left':'right';
   overlay(pieceColor(part),c=>pieceSleeveTrace(c,im,g,base,sign));
