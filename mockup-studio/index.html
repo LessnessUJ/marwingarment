@@ -90,33 +90,60 @@ function poloWarp(m,s){
  const rx=POLO_ORIGINAL_L_CHEST/s[0],ry=POLO_ORIGINAL_L_LENGTH/s[1],lockY=454,fadeY=560,radius=184;
  const yLock=m.top+(lockY-m.top)*ry;
  const Y=y=>y<=lockY?m.top+(y-m.top)*ry:yLock+(y-lockY)*(m.bottom-yLock)/(m.bottom-lockY);
- function X(x,y){
+ function horizontal(y){
   let t=Math.max(0,Math.min(1,(y-lockY)/(fadeY-lockY)));t=t*t*(3-2*t);
-  const r=1+(rx-1)*(1-t),a=m.cx-radius,b=m.cx+radius,A=m.cx-radius*r,B=m.cx+radius*r;
+  return 1+(rx-1)*(1-t);
+ }
+ function X(x,y){
+  const r=horizontal(y),a=m.cx-radius,b=m.cx+radius,A=m.cx-radius*r,B=m.cx+radius*r;
   return x<a?x*A/a:x>b?B+(x-b)*(m.w-B)/(m.w-b):m.cx+(x-m.cx)*r;
  }
- return {X,Y,lockY,fadeY,radius};
+ const sourceY=y=>y<=yLock?m.top+(y-m.top)/ry:lockY+(y-yLock)*(m.bottom-lockY)/(m.bottom-yLock);
+ return {X,Y,lockY,fadeY,radius,horizontal,sourceY};
 }
 function poloPhotoMeta(view,m=model(),size=state.size){
  const raw=poloRawMeta(view,m),{X,Y}=poloWarp(raw,POLO_DIMS[size]),p=([x,y])=>[X(x,y),Y(y)];
  const sleeves=Object.fromEntries(Object.entries(raw.sleeves).map(([key,a])=>[key,{top:p(a.top),end:p(a.end),poly:a.poly.map(p),outer:a.outer.map(p)}]));
  return {...raw,collar:Y(raw.collar),outline:raw.outline.map(p),bodyPoly:raw.bodyPoly.map(p),sleeves};
 }
+
+const poloRawRasters=new WeakMap();
 function poloFittedPhoto(m,view,size){
  const im=poloImages[m.poloPhoto]?.[view];if(!im)return;
  const key=m.poloPhoto+'|'+view+'|'+size;if(poloFitted.has(key))return poloFitted.get(key);
- const raw=poloRawMeta(view,m),{X,Y,lockY,fadeY,radius}=poloWarp(raw,POLO_DIMS[size]);
- const cv=document.createElement('canvas');cv.width=raw.w;cv.height=raw.h;cv.naturalWidth=raw.w;cv.naturalHeight=raw.h;cv.src='polo-fitted:'+key;
- const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
- const segments=[0,raw.cx-radius,raw.cx+radius,raw.w],rows=[0,lockY];
- for(let y=lockY+3;y<fadeY;y+=3)rows.push(y);
- rows.push(fadeY,raw.h);
- for(let j=1;j<rows.length;j++){
-  const a=rows[j-1],b=rows[j],mid=(a+b)/2,dy=Y(a),dh=Y(b)-dy;
-  for(let i=1;i<segments.length;i++){const l=segments[i-1],r=segments[i],dx=X(l,mid),dw=X(r,mid)-dx;
-   ctx.drawImage(im,l,a,r-l,b-a,dx,dy,dw,dh);
+ const raw=poloRawMeta(view,m),{sourceY,horizontal,radius}=poloWarp(raw,POLO_DIMS[size]);
+ const cv=document.createElement('canvas'),w=raw.w,h=raw.h,cx=raw.cx,a=cx-radius,b=cx+radius;
+ cv.width=w;cv.height=h;cv.naturalWidth=w;cv.naturalHeight=h;cv.src='polo-fitted:'+key;
+ const ctx=cv.getContext('2d',{willReadFrequently:true}),result=ctx.createImageData(w,h),out=result.data;
+ let src=poloRawRasters.get(im);
+ if(!src){src=im.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;poloRawRasters.set(im,src);}
+ // One continuous raster pass. Drawing adjacent fractional canvas rectangles
+ // allowed the page background to show through both their row and column joins.
+ function sample(Y){
+  const y=sourceY(Y+.5);if(y<0||y>=h)return;
+  const sy=Math.min(h-1,Math.max(0,y-.5)),y0=sy|0,y1=Math.min(h-1,y0+1),v=sy-y0;
+  const r=horizontal(y),A=cx-radius*r,B=cx+radius*r,u0=a/A,u1=1/r,u2=(w-b)/(w-B),row0=y0*w,row1=y1*w;
+  for(let X=0,i=Y*w*4;X<w;X++,i+=4){
+   const t=X+.5;
+   const sx=Math.min(w-1,Math.max(0,(t<A?t*u0:t>B?b+(t-B)*u2:cx+(t-cx)*u1)-.5));
+   const x0=sx|0,x1=Math.min(w-1,x0+1),u=sx-x0;
+   const p=(row0+x0)*4,q=(row0+x1)*4,j=(row1+x0)*4,k=(row1+x1)*4;
+   const p0=(1-u)*(1-v),q0=u*(1-v),j0=(1-u)*v,k0=u*v;
+   const ap=src[p+3],aq=src[q+3],aj=src[j+3],ak=src[k+3];
+   if(!(ap|aq|aj|ak))continue;
+   if(ap===255&&aq===255&&aj===255&&ak===255){
+    out[i+3]=255;
+    for(let c=0;c<3;c++)out[i+c]=src[p+c]*p0+src[q+c]*q0+src[j+c]*j0+src[k+c]*k0;
+   }else{
+    const fp=p0*ap,fq=q0*aq,fj=j0*aj,fk=k0*ak,alpha=fp+fq+fj+fk;
+    if(alpha<.5)continue;
+    out[i+3]=alpha;
+    for(let c=0;c<3;c++)out[i+c]=(src[p+c]*fp+src[q+c]*fq+src[j+c]*fj+src[k+c]*fk)/alpha;
+   }
   }
  }
+ for(let y=0;y<h;y++)sample(y);
+ ctx.putImageData(result,0,0);
  if(poloFitted.size>=12)poloFitted.delete(poloFitted.keys().next().value);poloFitted.set(key,cv);return cv;
 }
 function poloPhotoView(view){return poloFittedPhoto(model(),view,state.size);}
