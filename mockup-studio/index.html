@@ -47,6 +47,19 @@ function withKnitPhotoColors(rows){
 }
 function colorSearchTerms(c){return [c.code,c.name,c.hex,c.tone,...(Array.isArray(c.aliases)?c.aliases:[])].join(' ').toLowerCase();}
 function colorDisplayLabel(c){return [c.code,c.name,c.tone].filter(Boolean).join(' · ');}
+const paletteCodeCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+function paletteCodeGroup(code){
+ if(/^\d+$/.test(code))return 0;
+ if(/^M\d+$/i.test(code))return 1;
+ return 2;
+}
+function sortedPaletteColors(rows){
+ return [...rows].sort((a,b)=>{
+  const left=String(a.code??'').trim(),right=String(b.code??'').trim();
+  return paletteCodeGroup(left)-paletteCodeGroup(right)||paletteCodeCollator.compare(left,right);
+ });
+}
+
 
 function withMasterColors(rows){
  const seen=new Set(), result=[];
@@ -436,7 +449,7 @@ $('pieceColors').onclick=e=>{
  }
 };
 function selectColor(c){setPalettePieceColor(c);status('เลือกสี '+c.code+' '+c.name+' · เฉดจำลอง')}
-function paletteUI(){const c0=currentPieceColor();refreshPieceColors();const q=$('colorSearch').value.trim().toLowerCase();$('paletteCount').textContent=paletteData.length+' รหัส';$('selectedColorName').textContent=colorDisplayLabel({...c0,code:c0.code||'CUSTOM',tone:paletteData.find(c=>c.code===c0.code)?.tone});$('colorHex').textContent=c0.hex;$('customColor').value=c0.hex;$('palette').innerHTML=paletteData.filter(c=>colorSearchTerms(c).includes(q)).map(c=>`<button class="swatch ${c.code===c0.code?'selected':''}" title="${safe(colorDisplayLabel(c))}" aria-label="${safe(colorDisplayLabel(c))}" data-code="${safe(c.code)}"><i style="background:${c.hex}"></i><span>${safe(c.code)}</span></button>`).join('')|| (paletteData.length?'<span class="small">ไม่พบสี</span>':'<div class="empty-palette">ยังไม่มีรหัสสีในฐานนี้<br>เลือกสีตัวอย่างเองหรือนำเข้า CSV / JSON</div>')}
+function paletteUI(){const c0=currentPieceColor();refreshPieceColors();const q=$('colorSearch').value.trim().toLowerCase();$('paletteCount').textContent=paletteData.length+' รหัส';$('selectedColorName').textContent=colorDisplayLabel({...c0,code:c0.code||'CUSTOM',tone:paletteData.find(c=>c.code===c0.code)?.tone});$('colorHex').textContent=c0.hex;$('customColor').value=c0.hex;$('palette').innerHTML=sortedPaletteColors(paletteData).filter(c=>colorSearchTerms(c).includes(q)).map(c=>`<button class="swatch ${c.code===c0.code?'selected':''}" title="${safe(colorDisplayLabel(c))}" aria-label="${safe(colorDisplayLabel(c))}" data-code="${safe(c.code)}"><i style="background:${c.hex}"></i><span>${safe(c.code)}</span></button>`).join('')|| (paletteData.length?'<span class="small">ไม่พบสี</span>':'<div class="empty-palette">ยังไม่มีรหัสสีในฐานนี้<br>เลือกสีตัวอย่างเองหรือนำเข้า CSV / JSON</div>')}
 $('colorSearch').oninput=paletteUI;$('palette').onclick=e=>{let b=e.target.closest('[data-code]');if(b){let c=paletteData.find(c=>c.code===b.dataset.code);if(c)selectColor(c)}};$('customColor').oninput=()=>setPalettePieceColor({hex:$('customColor').value,code:'CUSTOM',name:'สีที่กำหนดเอง'});
 $('importColors').onclick=()=>$('colorsFile').click();$('colorsFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;let raw=await f.text(),list;if(f.name.toLowerCase().endsWith('.json')){let j=JSON.parse(raw);list=Array.isArray(j)?j:j.colors}else{list=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).map(line=>{const a=line.split(',').map(v=>v.trim().replace(/^"|"$/g,''));return {code:a[0],name:a[1],hex:a[2]}})}if(!Array.isArray(list))throw Error();let valid=list.map(c=>({code:String(c.code??'').trim(),name:String(c.name??'').trim(),hex:String(c.hex??'').trim()})).filter(c=>c.code&&c.name&&validHex(c.hex));if(!valid.length)throw Error();let map=new Map(paletteData.map(c=>[c.code,c]));valid.forEach(c=>map.set(c.code,c));paletteData=[...map.values()];try{saveLibraries()}catch{}paletteUI();status('นำเข้าสี '+valid.length+' รหัส · รวม '+paletteData.length+' รหัส')}catch{status('นำเข้าไม่ได้: ใช้ CSV code,name,hex หรือ JSON ที่มี code,name,hex')}e.target.value=''};
 function drawText(ctx,s,x,y,fs=18,color='#24334a',weight='400',align='center'){ctx.font=`${weight} ${fs}px Tahoma, Arial, sans-serif`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y)}function ellipse(ctx,x,y,rx,ry){ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);let g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#34415045');g.addColorStop(1,'#34415000');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()}
@@ -1512,7 +1525,7 @@ for(const input of document.querySelectorAll('#poloOptions input[type="color"]')
   if(pickerPalette===paletteData)return;
   pickerPalette=paletteData;
   picker.innerHTML='';
-  picker.append(new Option('รหัสสี',''),...pickerPalette.map(c=>new Option(c.code+' '+c.name,c.code)));
+  picker.append(new Option('รหัสสี',''),...sortedPaletteColors(pickerPalette).map(c=>new Option(c.code+' '+c.name,c.code)));
  };
  refreshPicker();
  picker.onfocus=refreshPicker;picker.onpointerdown=refreshPicker;
