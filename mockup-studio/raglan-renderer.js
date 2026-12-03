@@ -260,8 +260,9 @@ function raglanCustomPlacket(ctx,g,im,p,o) {
     for(let y=top+10;y<end-5;y+=4)line(cx-2,y,cx+2,y,'#1e293baa',1);
     ctx.fillStyle='#b2bcc9';ctx.fillRect(cx-3,top+10,6,13);ctx.strokeStyle='#596375';ctx.strokeRect(cx-3,top+10,6,13);
   }
+  poloPhotoFinish(ctx,im,[Math.min(im.width-2*hw-1,B.right+hw),top+8,2*hw,Math.max(4,end-top-8)],[cx-hw,top,2*hw,end-top]);
   ctx.restore();
-  ctx.strokeStyle=thread(main,-.18);ctx.lineWidth=k==='heavy'?2:1;ctx.stroke(panel);
+  ctx.strokeStyle=thread(main,-.12);ctx.lineWidth=k==='heavy'?1.5:.65;ctx.stroke(panel);
   const total=layout.count,count=layout.hidden?Math.min(1,total):total;
   for(let i=0;i<count;i++){
     const y=count===1?openingTop:top+Math.max(10,bheight*.12)+i*(end-top-Math.max(19,bheight*.22))/(count-1);
