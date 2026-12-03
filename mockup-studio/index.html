@@ -870,6 +870,142 @@ const poloSleeveSeams={
  'long-open':{front:[[178,226,182,313,238,410,251,552],[896,225,886,320,816,430,818,552]],back:[[125,227,149,324,189,426,201,552],[845,225,833,322,781,428,769,552]]},
  'long-rib':{front:[[174,226,185,320,238,424,250,552],[901,225,892,322,816,426,822,552]],back:[[122,226,147,323,188,419,196,552],[846,225,835,317,782,421,773,552]]}
 };
+/* Child mockup armholes. Points are measured on the original size-L photo
+ * halves (front: visual left/right; back: visual left/right), not the print
+ * safe area. An independent smooth color cut keeps sizing/placement intact. */
+const childArmholeRails={
+ 'crew-long':[
+  [[150,193],[154,206],[162,232],[168,259],[175,287],[183,319],[187,349],[189,378],[190,408],[191,441]],
+  [[644,196],[642,208],[636,232],[626,260],[613,286],[597,320],[595,350],[594,380],[594,410],[596,442]],
+  [[118,195],[121,207],[127,231],[136,260],[147,289],[156,320],[161,349],[165,380],[167,409],[167,443]],
+  [[617,196],[614,209],[608,231],[600,260],[590,289],[576,320],[573,350],[571,380],[570,410],[570,444]]
+ ],
+ 'crew-short':[
+  [[150,193],[155,206],[162,232],[168,259],[175,287],[183,319],[187,350],[188,379],[190,409],[189,442]],
+  [[645,196],[643,208],[636,232],[626,259],[614,289],[597,320],[595,349],[594,380],[594,410],[595,442]],
+  [[116,195],[121,208],[127,231],[136,260],[149,289],[156,320],[161,350],[166,380],[168,410],[168,442]],
+  [[617,196],[614,209],[608,232],[600,260],[590,289],[577,320],[573,350],[571,380],[570,410],[571,441]]
+ ],
+ 'v-long':[
+  [[151,193],[156,208],[164,232],[170,259],[179,288],[186,320],[190,350],[192,380],[193,409],[193,442]],
+  [[644,196],[642,208],[636,232],[626,260],[612,287],[595,320],[591,350],[588,380],[587,410],[589,442]],
+  [[118,195],[123,207],[132,231],[141,260],[152,290],[159,319],[163,349],[167,380],[169,410],[170,442]],
+  [[616,196],[613,209],[605,232],[597,260],[587,289],[573,320],[569,350],[567,380],[566,410],[567,442]]
+ ],
+ 'v-short':[
+  [[150,193],[155,206],[163,232],[168,259],[175,288],[183,319],[187,349],[188,380],[189,409],[189,442]],
+  [[644,196],[642,209],[636,232],[626,259],[614,289],[597,320],[595,350],[594,380],[594,410],[595,442]],
+  [[117,195],[121,207],[127,231],[136,260],[148,290],[155,319],[161,350],[166,380],[168,410],[168,442]],
+  [[617,196],[614,209],[608,232],[600,260],[590,289],[577,319],[573,350],[571,380],[570,410],[571,441]]
+ ]
+};
+const childPoloArmholeRails={
+ 'short-open':[
+  [[169,226],[177,265],[189,300],[203,335],[216,370],[230,410],[242,450],[250,480],[253,512],[253,557]],
+  [[908,225],[904,265],[890,300],[873,335],[854,370],[839,410],[829,450],[825,480],[822,515],[822,556]],
+  [[118,226],[123,265],[135,300],[146,335],[158,370],[172,410],[185,450],[192,480],[198,513],[202,557]],
+  [[856,225],[851,265],[838,300],[822,335],[808,370],[795,410],[785,450],[780,480],[774,516],[772,557]]
+ ],
+ 'short-rib':[
+  [[168,225],[177,265],[190,300],[204,335],[216,370],[230,410],[242,450],[247,480],[250,513],[249,543]],
+  [[910,226],[904,265],[891,300],[873,335],[854,370],[839,410],[830,450],[826,480],[823,514],[825,543]],
+  [[116,225],[124,265],[136,300],[148,335],[161,370],[175,410],[186,450],[194,480],[197,512],[196,543]],
+  [[856,225],[851,265],[838,300],[822,335],[808,370],[795,410],[785,450],[780,480],[776,518],[777,548]]
+ ],
+ 'long-open':[
+  [[169,226],[177,265],[189,300],[202,335],[213,370],[225,410],[237,450],[244,480],[250,513],[251,559]],
+  [[904,225],[896,265],[884,300],[871,335],[855,370],[840,410],[832,450],[827,480],[821,515],[818,559]],
+  [[119,226],[124,265],[136,300],[148,335],[160,370],[176,410],[184,450],[192,480],[198,515],[201,559]],
+  [[855,225],[846,265],[834,300],[822,335],[807,370],[794,410],[785,450],[780,480],[774,515],[770,559]]
+ ],
+ 'long-rib':[
+  [[168,225],[177,265],[189,300],[203,335],[216,370],[229,410],[241,450],[246,480],[248,513],[250,558]],
+  [[911,226],[903,265],[890,300],[872,335],[854,370],[840,410],[832,450],[827,480],[823,515],[823,559]],
+  [[115,225],[122,265],[132,300],[144,335],[156,370],[171,410],[182,450],[187,480],[193,513],[195,559]],
+  [[856,225],[850,265],[837,300],[823,335],[808,370],[795,410],[785,450],[783,480],[778,515],[774,560]]
+ ]
+};
+const childArmholeCache=new WeakMap();
+function childArmholeBoundary(photo,g,sign,polo=false){
+ const m=model(),key=[m.id,g.view,state.size,sign,polo].join('|');let memo=childArmholeCache.get(photo);
+ if(!memo){memo={rows:new Map(),pixels:photo.getContext('2d').getImageData(0,0,photo.width,photo.height).data};childArmholeCache.set(photo,memo);}
+ if(memo.rows.has(key))return memo.rows.get(key);
+ const w=photo.width,h=photo.height,ori=polo?poloRawMeta(g.view,m):g.m;
+ const rails=(polo?childPoloArmholeRails[m.poloPhoto]:childArmholeRails[kidPhotoKey(m)]);
+ const rail=rails[(g.view==='back'?2:0)+(sign===1?1:0)];
+ const warp=polo?poloWarp(ori,activeSizes()[state.size]):null;
+ const at=(x,y)=>warp?[warp.X(x,y),warp.Y(y)]:[x,y];
+ const [x0,y0]=rail[0],points=[[x0-sign*5,-3],[x0,y0]];
+ // Interpolate x against monotonic y using local tangents so individual
+ // side/pose traces do not kink at measurement anchors.
+ for(let i=0;i<rail.length-1;i++){
+  const [x,y]=rail[i],[X,Y]=rail[i+1],p=rail[Math.max(0,i-1)],q=rail[Math.min(rail.length-1,i+2)],d=Y-y;
+  const dx=d*(X-p[0])/(Y-p[1]),dX=d*(q[0]-x)/(q[1]-y);
+  for(let t=1;t<=8;t++){
+   const s=t/8,s2=s*s,s3=s2*s;
+   const u=Math.max(Math.min(x,X)-.35,Math.min(Math.max(x,X)+.35,(2*s3-3*s2+1)*x+(s3-2*s2+s)*dx+(-2*s3+3*s2)*X+(s3-s2)*dX));
+   points.push([u,y+d*s]);
+  }
+ }
+ const [xe,ye]=rail.at(-1),start=Math.round(ori.cx);
+ // Track the actual gap under the armpit. Once the short sleeve has
+ // ended, stay outside the remaining opaque torso, never color its edge.
+ function split(y,previous){
+  y=Math.min(h-1,Math.max(0,y));let i=start,run=0,body=i;
+  for(;i>=0&&i<w;i+=sign){
+   if(memo.pixels[(y*w+i)*4+3]<32){if(++run===2){body=i-sign;break;}}
+   else run=0;
+  }
+  if(i<0||i>=w||Math.abs(body-previous)>(polo?22:15))return previous;
+  let solid=0;
+  for(let j=i+sign;j>=0&&j<w;j+=sign){
+   if(memo.pixels[(y*w+j)*4+3]>96){if(++solid===3){const mid=(body+j-2*sign)/2;return Math.abs(mid-previous)<=(polo?18:13)?mid:previous;}}
+   else solid=0;
+  }
+  return body+sign*5;
+ }
+ let prev=xe;
+ for(let y=ye+1;y<h;y+=2){
+  const mid=[-2,0,2].map(d=>split(y+d,prev)).sort((a,b)=>a-b)[1];
+  const limit=(polo?1.8:1.4)*Math.min(1,(y-ye)/8);
+  prev+=Math.max(-limit,Math.min(limit,mid-prev));
+  points.push([prev,y]);
+ }
+ points.push([points.at(-1)[0],h+3]);
+ const graded=points.map(([x,y])=>at(x,y)),rows=new Float32Array(h);
+ let j=0;
+ for(let y=0;y<h;y++){
+  while(j<graded.length-2&&graded[j+1][1]<y+.5)j++;
+  const [x0,y0]=graded[j],[x1,y1]=graded[j+1];
+  const f=Math.max(0,Math.min(1,(y+.5-y0)/(y1-y0)));rows[y]=x0+(x1-x0)*f;
+ }
+ if(memo.rows.size>=32)memo.rows.delete(memo.rows.keys().next().value);
+ memo.rows.set(key,rows);return rows;
+}
+
+// Color the two sleeves in one raster pass. Only the seam pixels blend;
+ // each output pixel retains its original photo alpha and fabric texture.
+function paintChildArmholes(ctx,im,g,body,left,right){
+ const isPolo=isPoloPhoto(),raw=isPolo?poloImages[model().poloPhoto][g.view]:im;
+ const w=im.width,h=im.height,dest=ctx.getImageData(0,0,w,h),output=dest.data;
+ for(const sign of [-1,1]){
+  const color=(g.view==='front'?sign===1:sign===-1)?left:right;
+  if(color.toLowerCase()===body)continue;
+  const rail=childArmholeBoundary(raw,g,sign,isPolo);
+  const dyed=fabricCanvas(im,color).getContext('2d').getImageData(0,0,w,h).data;
+  for(let y=0;y<h;y++){
+   const edge=rail[y],lo=sign===-1?0:Math.max(0,Math.floor(edge)-1),hi=sign===-1?Math.min(w,Math.ceil(edge)+1):w;
+   for(let x=lo;x<hi;x++){
+    const i=(y*w+x)*4;if(!output[i+3])continue;
+    const weight=Math.max(0,Math.min(1,.5+sign*(x+.5-edge)));
+    if(weight===1){output[i]=dyed[i];output[i+1]=dyed[i+1];output[i+2]=dyed[i+2];}
+    else if(weight>0)for(let k=0;k<3;k++)output[i+k]=Math.round(output[i+k]+(dyed[i+k]-output[i+k])*weight);
+   }
+  }
+ }
+ ctx.putImageData(dest,0,0);
+}
+
 const poloSeamRawAlpha=new WeakMap();
 function piecePoloSleeveTrace(ctx,g,sign){
  const modelPolo=model(),view=g.view,raw=poloRawMeta(view,modelPolo),warp=poloWarp(raw,activeSizes()[state.size]),photo=poloImages[modelPolo.poloPhoto][view];
@@ -1125,7 +1261,9 @@ function garmentFabric(im,g){
  const canvas=document.createElement('canvas');canvas.width=base.width;canvas.height=base.height;
  const ctx=canvas.getContext('2d');ctx.drawImage(base,0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='source-atop';
  const overlay=(color,trace)=>{if(color===body)return;ctx.save();trace(ctx);ctx.clip('evenodd');ctx.drawImage(fabricCanvas(im,color),0,0);ctx.restore();};
- for(const sign of [-1,1]){
+ if(model().poloChild||(model().kid&&im.src?.startsWith('kids-l-original:')))
+  paintChildArmholes(ctx,im,g,body,key[0],key[1]);
+ else for(const sign of [-1,1]){
   const part=(g.view==='front'?sign===1:sign===-1)?'left':'right';
   overlay(pieceColor(part),c=>isPoloPhoto()?piecePoloSleeveTrace(c,g,sign):pieceSleeveTrace(c,im,g,base,sign));
  }
