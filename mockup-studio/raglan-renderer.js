@@ -128,27 +128,27 @@ function raglanPreviewThumb(m) {
 }
 function raglanFabric(im,g) {
   const colors=[state.color,pieceColor('left'),pieceColor('right'),pieceColor('neck')];
-  const key=[g.m.raglanKey,g.view,...colors].join('|');
+  const key=[g.m.raglanKey,g.view,...colors,...['body','left','right','neck'].map(pieceTexture)].join('|');
   if(raglanComposites.has(key))return raglanComposites.get(key);
   const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
   const ctx=c.getContext('2d');ctx.save();ctx.clip(g.m.raglanPaths.outline);
-  ctx.drawImage(fabricCanvas(im,state.color),0,0);
+  ctx.drawImage(fabricCanvas(im,state.color,pieceTexture()),0,0);
   const structural=['collar','neck','placket'].map(k=>g.m.raglanPaths[k]).filter(Boolean);
-  const paint=(path,color,exclusions=[],force=false)=>{
-    if(!path||(!force&&color===state.color))return;
+  const paint=(path,color,part,exclusions=[],force=false)=>{
+    if(!path||(!force&&color===state.color&&pieceTexture(part)===pieceTexture()))return;
     ctx.save();ctx.clip(path,'evenodd');
     for(const cut of exclusions){const outside=new Path2D();outside.rect(-g.m.w,-g.m.h,g.m.w*3,g.m.h*3);outside.addPath(cut);ctx.clip(outside,'evenodd');}
-    ctx.drawImage(fabricCanvas(im,color),0,0);ctx.restore();
+    ctx.drawImage(fabricCanvas(im,color,pieceTexture(part)),0,0);ctx.restore();
   };
   for(const sign of [-1,1]){
     const part=(g.view==='front'?sign===1:sign===-1)?'left':'right';
-    paint(g.m.raglanPaths.sleeves[String(sign)],pieceColor(part),structural);
+    paint(g.m.raglanPaths.sleeves[String(sign)],pieceColor(part),part,structural);
   }
   // A raglan seam runs under the collar at the neck. Preserve those overlaid
   // pieces even while their optional color controls are disabled.
-  paint(g.m.raglanPaths.neck,pieceColor('neck'),[],true);
-  paint(g.m.raglanPaths.collar,state.color,[],true);
-  paint(g.m.raglanPaths.placket,state.color,[],true);
+  paint(g.m.raglanPaths.neck,pieceColor('neck'),'neck',[],true);
+  paint(g.m.raglanPaths.collar,state.color,'body',[],true);
+  paint(g.m.raglanPaths.placket,state.color,'body',[],true);
   ctx.restore();if(raglanComposites.size>=8)raglanComposites.delete(raglanComposites.keys().next().value);
   raglanComposites.set(key,c);return c;
 }
@@ -232,7 +232,7 @@ function raglanCustomPlacket(ctx,g,im,p,o) {
   clean.shadowColor='#ffffff';clean.shadowBlur=8;clean.fill(erase);
   clean.strokeStyle='#ffffff';clean.lineWidth=7;clean.lineJoin='round';clean.stroke(erase);clean.shadowBlur=0;
   clean.setTransform(1,0,0,1,0,0);clean.globalCompositeOperation='source-in';
-  const patch=fabricCanvas(im,state.color),sampleX=Math.min(im.width-eraseW-2,B.right+Math.max(10,bwidth*.3));
+  const patch=fabricCanvas(im,state.color,pieceTexture()),sampleX=Math.min(im.width-eraseW-2,B.right+Math.max(10,bwidth*.3));
   clean.drawImage(patch,sampleX,eraseY,eraseW,eraseH,0,0,eraseW,eraseH);
   ctx.save();
   for(const cut of [meta.raglanPaths.collar,meta.raglanPaths.neck].filter(Boolean)){const outside=new Path2D();outside.rect(-meta.w,-meta.h,meta.w*3,meta.h*3);outside.addPath(cut);ctx.clip(outside,'evenodd');}
@@ -360,7 +360,7 @@ function drawRaglanSideSleeve(ctx,layout,part,editing) {
   ctx.fillStyle=state.color;ctx.beginPath();ctx.roundRect(bodyX,bodyY,bodyW,bodyH,bodyW*.25);ctx.fill();
   ctx.save();ctx.shadowColor='#1b2c4140';ctx.shadowBlur=15;ctx.shadowOffsetY=7;ctx.fillStyle=pieceColor(part);ctx.fill(path);ctx.restore();
   const im=raglanPhotoView('front'),m=raglanPhotoMeta('front');ctx.save();ctx.clip(path);ctx.fillStyle=pieceColor(part);ctx.fillRect(ox-w*sc/2,oy,w*sc,h*sc);
-  const textured=fabricCanvas(im,pieceColor(part)),sw=m.bodyW*.6,sh=(m.bottom-m.top)*.56;
+  const textured=fabricCanvas(im,pieceColor(part),pieceTexture(part)),sw=m.bodyW*.6,sh=(m.bottom-m.top)*.56;
   ctx.drawImage(textured,m.cx-sw/2,m.top+(m.bottom-m.top)*.25,sw,sh,ox-w*sc/2,oy,w*sc,h*sc);
   const shade=ctx.createLinearGradient(ox-w*sc/2,0,ox+w*sc/2,0);shade.addColorStop(0,'#15223b33');shade.addColorStop(.46,'#ffffff15');shade.addColorStop(1,'#15223b33');ctx.fillStyle=shade;ctx.fillRect(ox-w*sc/2,oy,w*sc,h*sc);
   const o=poloOptions(),bandH=h*sc*.095,bandY=oy+h*sc-bandH;if(o.cuff){ctx.fillStyle=o.cuff;ctx.fillRect(ox-w*sc/2,bandY,w*sc,bandH);}for(const [at,width,color] of poloTrimRows(o,'cuff')){ctx.fillStyle=color;ctx.fillRect(ox-w*sc/2,oy+h*sc-bandH*(at+width/2),w*sc,bandH*width);}
