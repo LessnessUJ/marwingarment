@@ -48,6 +48,8 @@ function oversizeNeckTrace(ctx,g,w,h){
  if(g.view==='front'){
   ctx.moveTo(274,12);ctx.bezierCurveTo(280,57,311,85,356,86);ctx.bezierCurveTo(403,85,434,55,440,12);
   ctx.lineTo(463,27);ctx.bezierCurveTo(453,71,418,110,356,110);ctx.bezierCurveTo(296,110,258,74,248,26);ctx.closePath();
+  // Rear-facing inner rib visible through the front neckline; same neck color.
+  ctx.moveTo(274,12);ctx.quadraticCurveTo(355,39,440,12);ctx.bezierCurveTo(437,19,435,25,432,31);ctx.quadraticCurveTo(355,58,282,31);ctx.bezierCurveTo(279,25,276,18,274,12);ctx.closePath();
  }else{
   ctx.moveTo(244,16);ctx.quadraticCurveTo(327,38,410,12);ctx.lineTo(433,30);ctx.quadraticCurveTo(328,68,220,30);ctx.closePath();
  }
