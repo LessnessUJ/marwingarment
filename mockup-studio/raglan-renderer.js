@@ -82,7 +82,7 @@ async function startRaglanReferences() {
   const definitions = window.RAGLAN_REFERENCE_GEOMETRY?.styles || {};
   const outcomes = await Promise.allSettled(Object.entries(definitions).map(async ([key,def]) => {
     const raw = await imgLoad(def.src);
-    if (raw.naturalWidth !== 1254 || raw.naturalHeight !== 1254) throw new Error('Unexpected raglan photograph dimensions: ' + key);
+    if (raw.naturalWidth !== (def.sourceWidth || 1254) || raw.naturalHeight !== (def.sourceHeight || 1254)) throw new Error('Unexpected raglan photograph dimensions: ' + key);
     const views = {};
     for (const view of ['front','back']) {
       const m = raglanPhotoMeta(view,{raglanPhoto:key}),r = m.sourceRect;
@@ -109,7 +109,8 @@ function raglanGeom(view,center,scale=1,hem=815) {
   const m = raglanPhotoMeta(view),s = activeSizes()[state.size],L = sizes.L;
   // L is a uniform photograph scale: no arbitrary slimming or widening.
   const base = L[1]*2.54*PY/(m.bottom-m.top)*scale;
-  const sx = base*s[2]/L[2],sy = base*s[1]/L[1];
+  const sx = isLongCollarRaglan()?s[2]*2.54*PX/m.bodyW*scale:base*s[2]/L[2];
+  const sy = base*s[1]/L[1];
   return {view,center,scale,m,sx,sy,x:center-m.cx*sx,y:hem-m.bottom*sy,
     hem,topY:hem-(m.bottom-m.top)*sy,collarY:hem-(m.bottom-m.collar)*sy,bodyW:m.bodyW*sx};
 }
@@ -136,8 +137,9 @@ function raglanFabric(im,g) {
   const structural=['collar','neck','placket'].map(k=>g.m.raglanPaths[k]).filter(Boolean);
   const paint=(path,color,part,exclusions=[],force=false)=>{
     if(!path||(!force&&color===state.color&&pieceTexture(part)===pieceTexture()))return;
-    ctx.save();ctx.clip(path,'evenodd');
-    for(const cut of exclusions){const outside=new Path2D();outside.rect(-g.m.w,-g.m.h,g.m.w*3,g.m.h*3);outside.addPath(cut);ctx.clip(outside,'evenodd');}
+    ctx.save();
+    if(isLongCollarRaglan())ctx.clip(path);else ctx.clip(path,'evenodd');
+    for(const cut of (isLongCollarRaglan()?[]:exclusions)){const outside=new Path2D();outside.rect(-g.m.w,-g.m.h,g.m.w*3,g.m.h*3);outside.addPath(cut);ctx.clip(outside,'evenodd');}
     ctx.drawImage(fabricCanvas(im,color,pieceTexture(part)),0,0);ctx.restore();
   };
   for(const sign of [-1,1]){
@@ -162,6 +164,7 @@ function raglanSleeveSpec() {
   let length=0;for(let i=1;i<rail.length;i++)length+=Math.hypot(rail[i][0]-rail[i-1][0],rail[i][1]-rail[i-1][1]);
   const baseH=length/(m.bottom-m.top)*L[1]*2.54;
   const pattern=window.RAGLAN_REFERENCE_GEOMETRY?.sleevePattern;
+  if(isLongCollarRaglan()){const h=baseH*s[1]/L[1];return {w:+(s[2]*2.54*.68).toFixed(1),h:+h.toFixed(1),approximate:true};}
   const ratio=pattern?.aspectRatio || 649/693;
   return {w:+(baseH*ratio*s[2]/L[2]).toFixed(1),h:+(baseH*s[1]/L[1]).toFixed(1),approximate:true};
 }
@@ -303,6 +306,11 @@ function raglanSleevePatternPoints(part,w,h) {
   // seam; the front/back halves swap places for the other wearer's hand.
   const shape=window.RAGLAN_REFERENCE_GEOMETRY?.sleevePattern;
   let points=shape?.normalizedPoints || shape?.normalizedLeftPoints;
+  if(isLongCollarRaglan()){
+    const cuff=model().cuff==='jump'?.22:.27;
+    // Estimated long-sleeve flat geometry, not a manufacturing cutting file.
+    points=[[.57,0],[.475,.045],[.39,.085],[.25,.17],[.095,.255],[0,.35],[.055,.51],[.12,.69],[.5-cuff,.97],[.5-cuff*.94,1],[.5+cuff*.94,1],[.5+cuff,.97],[.86,.68],[.945,.49],[1,.34],[.908,.23],[.782,.14],[.653,.067]];
+  }
   if(!points?.length){
     points=[];const add=(x,y)=>points.push([x,y]);
     const bez=(a,b,c,d,n=30)=>{for(let i=1;i<=n;i++){const t=i/n,u=1-t;add(u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]);}};
