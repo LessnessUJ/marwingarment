@@ -11,3 +11,5 @@ node approval/check.cjs
 ```
 
 This compares approved size rows, body and sleeve geometry, and artwork placement/scale in 2D, Preview and HQ against the snapshot. The test distinguishes both sleeve finishes, both views and the Flex proof toggle. It does not test colors, pixel-perfect seam masks or user artwork. For a later explicitly approved change, update only the named row after confirming the diff and checking the live render. Do not regenerate the baseline in bulk.
+
+V3.9.7 authorizes a narrow exception for the 11 adult-collar models only (P01–P04 and R03–R09), all sizes in the new chart. Keep the prior approval snapshot intact. The new scoped chart and geometry snapshot lives in `adult-collar-chart-v397.json`; every other previous row must still match the original snapshot. The updated size rows are pending review, not silently re-approved.

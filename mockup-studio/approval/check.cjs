@@ -30,7 +30,7 @@ function app(file,seed){
  colors(c){state.color=c.body;state.pieceColors=Object.fromEntries(['back','left','right','neck'].map(k=>[k,{hex:c[k]}]));},
  image(view){let g=geom(view,500);return garmentFabric(garmentImage(view),g);},
  art(part,im){let id='p'+part,l={id,src:im.src,part,w:part==='front'||part==='back'?18:7,h:4,x:0,y:part==='front'||part==='back'?19:2,rot:0,opacity:100,shade:false,ratio:2};state.layers.push(l);artImages.set(id,im);},
- data:projectData,
+ data:projectData, chest:()=>typeof studioChestLabel==='function'?studioChestLabel():null, adultCollar:m=>typeof hasAdultCollarChart==='function'&&hasAdultCollarChart(m),
  signature(){
    const counter={size:activeSizes()[state.size],sleeve:sleeveSpec(),views:[]};
    const enumerate=(g,part)=>{const t=g?transform(g,part):patternTransform(part);return compact(t,part);};
@@ -130,26 +130,41 @@ async function snapshot(file,codes){
     a.choose(m.id,size);a.state.cuff=cuff;const k=m.id+'|'+size+'|'+cuff;
     const getCode=()=>{const code='MW-'+codes.find(x=>x[0]===m.id)[1];return code+(m.group==='basic'&&m.long?(cuff==='jump'?'-J':'-P'):'')+'-'+(size==='Free Size'?'FREE':size);};
     const identity=a.identity(m,size,cuff)||getCode();
-    result[k]={code:identity,approved:a.approved(m,size)??true,size:a.sizes()[size].slice(0,2),digest:crypto.createHash('sha256').update(JSON.stringify(stable(a.signature()))).digest('hex')};
+    result[k]={code:identity,approved:a.approved(m,size)??true,size:a.sizes()[size].slice(0,2),...(a.adultCollar(m)?{range:a.chest()}:{}),digest:crypto.createHash('sha256').update(JSON.stringify(stable(a.signature()))).digest('hex')};
    }
  }
  return result;
 }
+const fs397=path.join(__dirname,'adult-collar-chart-v397.json');
+const targets=new Set(['polo-short','polo-short-rib','polo-long','polo-long-rib','raglan-collar-round-short','raglan-collar-v-short','raglan-polo-short','raglan-collar-round-long','raglan-collar-round-long-rib','raglan-collar-v-long','raglan-collar-v-long-rib']);
+const expected397={
+ SS:[33,34,25],S:[35,36,26],M:[37,38,27],L:[39,40,28],'Free Size':[41,42,29],XL:[43,44,29],'2XL':[47,48,30],
+ '3XL':[51,52,31],'4XL':[55,56,32],'5XL':[59,60,32],'6XL':[63,64,32]
+};
 (async()=>{
  const samplePath=path.join(__dirname,'approved-v395.json');
- const capture=process.argv[2]==='--initial-capture';
- if(capture){
-   const codes=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
-   const baseline=await snapshot(process.argv[4],codes);
-   const candidate=await snapshot(process.argv[5],codes);
-   assert.deepEqual(candidate,baseline,'Approval publication must preserve all previous geometry and artwork transforms');
-   assert.equal(new Set(Object.values(candidate).map(x=>x.code)).size,Object.keys(candidate).length);
-   fs.writeFileSync(samplePath,JSON.stringify({baseline:'3f07c5e8fee7d466faba83167023bf3125310eeb',rows:baseline},null,2)+'\n');
-   console.log('Initial approved rows verified: '+Object.keys(baseline).length);
- }else{
-   const {rows}=JSON.parse(fs.readFileSync(samplePath,'utf8'));const next=await snapshot(process.env.STUDIO_HTML);
-   for(const [k,row] of Object.entries(rows))assert.deepEqual(next[k],row,'Approved pattern-size-cuff changed: '+row.code);
-   for(const [k,row] of Object.entries(next))if(!Object.hasOwn(rows,k))assert.equal(row.approved,false,'New size or model must not be silently approved: '+row.code);
-   console.log('Approved pattern-size-cuff rows verified: '+Object.keys(rows).length);
+ const {rows:baseline}=JSON.parse(fs.readFileSync(samplePath,'utf8'));
+ const next=await snapshot(process.env.STUDIO_HTML);
+ for(const [k,row] of Object.entries(baseline)){
+   if(!targets.has(k.split('|')[0]))assert.deepEqual(next[k],row,'Unaffected approved row changed: '+row.code);
  }
+ let n=0;
+ for(const [k,row] of Object.entries(next)){
+   const [m,s]=k.split('|');
+   if(!targets.has(m)&&!Object.hasOwn(baseline,k)){assert.equal(row.approved,false,'New size or model approved without consent: '+row.code);continue;}
+   if(!targets.has(m))continue;
+   const [min,max,len]=expected397[s]||[];
+   if(min===undefined){assert.equal(row.approved,false,'Future size requires approval');continue;}
+   assert.equal(row.approved,false,'Adult collar chart still awaiting approval: '+row.code);
+   assert.deepEqual(row.size,[(min+max)/2,len]);assert.equal(row.range,min+'–'+max);
+   n++;
+ }
+ assert.equal(n,121,'all 11 adult collar patterns × 11 chart rows');
+ const changed=Object.fromEntries(Object.entries(next).filter(([k])=>{const [m,size]=k.split('|');return targets.has(m)&&Object.hasOwn(expected397,size);}));
+ if(process.argv[2]==='--record-authorized-v397-collar-update'){
+   fs.writeFileSync(fs397,JSON.stringify({request:'Sentinel_23415252eaa081919294f3a2b3f5e964',status:'reopened for chart revision',rows:changed},null,2)+'\n');
+ }else{
+   const {rows}=JSON.parse(fs.readFileSync(fs397,'utf8'));assert.deepEqual(changed,rows,'Adult collar chart changed beyond authorized V3.9.7 revision');
+ }
+ console.log('Adult collar rows verified: '+n+'; all other approved rows unchanged.');
 })().catch(e=>{console.error(e);process.exit(1)});
