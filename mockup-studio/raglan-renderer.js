@@ -105,12 +105,15 @@ async function startRaglanReferences() {
   if (isRaglanPhoto() && !raglanReady()) status('โหลดต้นแบบไหล่สโลปไม่สำเร็จ กรุณาลองใหม่');
   return outcomes;
 }
-function raglanGeom(view,center,scale=1,hem=815) {
+function raglanGeom(view,center,scale=1,hem=815,referencePreview=false) {
   const m = raglanPhotoMeta(view),s = activeSizes()[state.size],L = sizes.L;
   // L is a uniform photograph scale: no arbitrary slimming or widening.
   const base = L[1]*2.54*PY/(m.bottom-m.top)*scale;
-  const sx = isLongCollarRaglan()?s[2]*2.54*PX/m.bodyW*scale:base*s[2]/L[2];
   const sy = base*s[1]/L[1];
+  // New collars, L preview only: retain the native photographic aspect ratio.
+  // The measured polo size, 2D view and HQ export keep their existing calibration.
+  const nativeL=referencePreview&&state.size==='L'&&isLongCollarRaglan();
+  const sx = nativeL?sy:isLongCollarRaglan()?s[2]*2.54*PX/m.bodyW*scale:base*s[2]/L[2];
   return {view,center,scale,m,sx,sy,x:center-m.cx*sx,y:hem-m.bottom*sy,
     hem,topY:hem-(m.bottom-m.top)*sy,collarY:hem-(m.bottom-m.collar)*sy,bodyW:m.bodyW*sx};
 }
