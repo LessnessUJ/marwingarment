@@ -105,14 +105,14 @@ async function startRaglanReferences() {
   if (isRaglanPhoto() && !raglanReady()) status('โหลดต้นแบบไหล่สโลปไม่สำเร็จ กรุณาลองใหม่');
   return outcomes;
 }
-function raglanGeom(view,center,scale=1,hem=815,referencePreview=false) {
-  const m = raglanPhotoMeta(view),s = activeSizes()[state.size],L = sizes.L;
+function raglanGeom(view,center,scale=1,hem=815,referencePreview=false,garment=model(),size=state.size) {
+  const m = raglanPhotoMeta(view,garment),s = sizesForStudioModel(garment)[size],L = sizes.L;
   // L is a uniform photograph scale: no arbitrary slimming or widening.
   const base = L[1]*2.54*PY/(m.bottom-m.top)*scale;
   const sy = base*s[1]/L[1];
   // Anchor the new L previews to the source photograph. Grade their X/Y
   // independently using flat chest and body length relative to that same L.
-  const longCollar=isLongCollarRaglan(), gradedPreview=referencePreview&&longCollar;
+  const longCollar=isLongCollarRaglan(garment), gradedPreview=referencePreview&&longCollar;
   const gradedL=RAGLAN_LONG_COLLAR_DIMS.L;
   const sx = gradedPreview?sy*(s[2]/gradedL[2])*(gradedL[1]/s[1]):longCollar?s[2]*2.54*PX/m.bodyW*scale:base*s[2]/L[2];
   return {view,center,scale,m,sx,sy,x:center-m.cx*sx,y:hem-m.bottom*sy,

@@ -161,10 +161,14 @@ const expected397={
  }
  assert.equal(n,121,'all 11 adult collar patterns × 11 chart rows');
  const changed=Object.fromEntries(Object.entries(next).filter(([k])=>{const [m,size]=k.split('|');return targets.has(m)&&Object.hasOwn(expected397,size);}));
- if(process.argv[2]==='--record-authorized-v397-collar-update'){
-   fs.writeFileSync(fs397,JSON.stringify({request:'Sentinel_23415252eaa081919294f3a2b3f5e964',status:'reopened for chart revision',rows:changed},null,2)+'\n');
- }else{
-   const {rows}=JSON.parse(fs.readFileSync(fs397,'utf8'));assert.deepEqual(changed,rows,'Adult collar chart changed beyond authorized V3.9.7 revision');
- }
+   const {rows}=JSON.parse(fs.readFileSync(fs397,'utf8'));
+   const preview=JSON.parse(fs.readFileSync(path.join(__dirname,'polo-preview-v398.json'),'utf8')).rows;
+   const allowedPreview=new Set(['polo-short','polo-short-rib','polo-long','polo-long-rib']);
+   assert.equal(Object.keys(preview).length,44);
+   for(const [k,row] of Object.entries(preview)){
+     assert(allowedPreview.has(k.split('|')[0])&&Object.hasOwn(rows,k),'Invalid preview exception: '+k);
+     assert.deepEqual({...row,digest:rows[k].digest},rows[k],'Preview exception may not change the chart: '+k);
+   }
+   assert.deepEqual(changed,{...rows,...preview},'Adult collar chart or preview changed beyond scoped revisions');
  console.log('Adult collar rows verified: '+n+'; all other approved rows unchanged.');
 })().catch(e=>{console.error(e);process.exit(1)});
