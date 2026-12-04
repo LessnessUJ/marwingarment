@@ -1,0 +1,2318 @@
+{
+  "baseline": "3f07c5e8fee7d466faba83167023bf3125310eeb",
+  "rows": {
+    "crew-short|S|loose": {
+      "code": "MW-U01-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "cd48ade24a1c54779a8176a79dfa74996c46d30cfc36cc08fc64194f20e93652"
+    },
+    "crew-short|M|loose": {
+      "code": "MW-U01-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "5e4a6da03f64d49ac8008e26434b0d8c2326ab4f3d962dada708e7322408321f"
+    },
+    "crew-short|L|loose": {
+      "code": "MW-U01-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "3c799cdbf89700b13ebdd45f88d38e6acfd5b0b0c688414510e1b579b91a4fbb"
+    },
+    "crew-short|XL|loose": {
+      "code": "MW-U01-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "82f3e1ab3cdd30b7468b98d107346f4446190a777cca142127f9835a7870b278"
+    },
+    "crew-short|2XL|loose": {
+      "code": "MW-U01-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "41d4af5cfa5080aedcbf6c5b9fb54c58b832b49a28b66e46932a75e2e1e6a431"
+    },
+    "crew-short|3XL|loose": {
+      "code": "MW-U01-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "5bf7b7c36f3e0c8e4f236cd9e18de8c6bcbe1f04f91ed164f8191779973098ef"
+    },
+    "crew-short|4XL|loose": {
+      "code": "MW-U01-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "768c311bd67c4e50bd43c1d72bdc29cedb3d4a8aed2f2f046710ed998f604967"
+    },
+    "crew-short|5XL|loose": {
+      "code": "MW-U01-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "51cef75bc0f8cfcb8daf4b1e81e88d3b065dd09c4b759177d9c9437939245003"
+    },
+    "crew-short|6XL|loose": {
+      "code": "MW-U01-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "6a96f5b6ab9104e3e37fa573ef282f804b1ec265989202622c5cd81d393a591e"
+    },
+    "crew-long|S|loose": {
+      "code": "MW-U02-P-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "3634e3996210e2340f4cc48325534287c807875f181922d060fb9f5af406722e"
+    },
+    "crew-long|S|jump": {
+      "code": "MW-U02-J-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "24ff922eb3f3d3781309093f32d90e853c3de0f3e11f3fdb5bcadc05f90e71cf"
+    },
+    "crew-long|M|loose": {
+      "code": "MW-U02-P-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "5ec32b067e11bced7d0e398f53afcc605e3e430d9b5baeeaa2d6d6049a764337"
+    },
+    "crew-long|M|jump": {
+      "code": "MW-U02-J-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "c3928f469ca728fec1997f15ad05e895bb0532f1750130d94cb4a217453dbcde"
+    },
+    "crew-long|L|loose": {
+      "code": "MW-U02-P-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "dc2ddf81f0b3b8fed4c5590ae86d554a3bc71805133fdcbe1ad7feb92d20a83a"
+    },
+    "crew-long|L|jump": {
+      "code": "MW-U02-J-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "dfb0db963f3d44d4f3635950c435e3b33a76f1d4f89590f03051700dd014dc3b"
+    },
+    "crew-long|XL|loose": {
+      "code": "MW-U02-P-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "46366f9b1caf4047b4635ac225acfb7e8cecd35fb661af2f4b0dcb3d18f5d29f"
+    },
+    "crew-long|XL|jump": {
+      "code": "MW-U02-J-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "bc4f76e76a365e97b859db67327cc2dcae016ed284df36bb2b6fd0cd6ece6bcc"
+    },
+    "crew-long|2XL|loose": {
+      "code": "MW-U02-P-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "697a36cab811bd8347feca9a6621df94674bdd7141ede4609137d282a5c40df4"
+    },
+    "crew-long|2XL|jump": {
+      "code": "MW-U02-J-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "e74e4ee1c33057c783b609fba28e906a078299de068f4506c6dc5abb112c34bd"
+    },
+    "crew-long|3XL|loose": {
+      "code": "MW-U02-P-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "b385f6e8b6133055eac67188503ca19513f5156f2678761fb2fe17cc3326fbaa"
+    },
+    "crew-long|3XL|jump": {
+      "code": "MW-U02-J-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "7374da954bc5bd3a8415bf1682bcc15d7a249c9e8416fb7a8a0bb14ddea71013"
+    },
+    "crew-long|4XL|loose": {
+      "code": "MW-U02-P-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "0e53544a969d0f93119220aaef814610e5506a959af9f88e0ab1a3fcc32cb005"
+    },
+    "crew-long|4XL|jump": {
+      "code": "MW-U02-J-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "9b49ba4f83d59a623322cbec8aacd8e905a750a2b178629b63df02458844268a"
+    },
+    "crew-long|5XL|loose": {
+      "code": "MW-U02-P-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "ac2f4ab126237a77fafe3af7b22abf37a579347de4c6658e03a8da380bd97e3b"
+    },
+    "crew-long|5XL|jump": {
+      "code": "MW-U02-J-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "d23f7ee546748dc8727c5ad0663c4a9d268f2e722566c4187340edb523452113"
+    },
+    "crew-long|6XL|loose": {
+      "code": "MW-U02-P-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "977e185bbaeaa67e34421c23605fd66e654e2992c79b612d802cbc51edfcf399"
+    },
+    "crew-long|6XL|jump": {
+      "code": "MW-U02-J-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "463834fde587ce6f13cb6dcd4fb5904e0ae24db1190622fbc8394822108af36d"
+    },
+    "v-long|S|loose": {
+      "code": "MW-U04-P-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "5c0de4479bc97f11a4b1b02eaf3b6d7af171e18da505e9cb2fa7c56fe7da918e"
+    },
+    "v-long|S|jump": {
+      "code": "MW-U04-J-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "7bd0492f7736eb48d25c9c36a457d1edcaf4b14414bf4bb29064a1317e1dbdaa"
+    },
+    "v-long|M|loose": {
+      "code": "MW-U04-P-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "7eac6b77647bc037e9903c7c05d9f4a1b7f8a11ebca74c98aad9d969f14c3199"
+    },
+    "v-long|M|jump": {
+      "code": "MW-U04-J-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "b79d3fa3aac2bf8e185ae8420401787d76f88da57b36939d9c4ce43b2c554fb3"
+    },
+    "v-long|L|loose": {
+      "code": "MW-U04-P-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "8cfaac135ef080877cad5bff5b190d87809a36519c81ff84cec2b0c45975b0a5"
+    },
+    "v-long|L|jump": {
+      "code": "MW-U04-J-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "65c70c88186a4322c8baf156fce1237d87616ee35c972766ed925eb38865073d"
+    },
+    "v-long|XL|loose": {
+      "code": "MW-U04-P-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "e80c0f714f1e61e53d18980bd1957de2be2f137790e9089e4f94896c1e927c94"
+    },
+    "v-long|XL|jump": {
+      "code": "MW-U04-J-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "dbbebe5b722313cc466df97fb6c1c6d56d0a26775172b724c32fb1229159acca"
+    },
+    "v-long|2XL|loose": {
+      "code": "MW-U04-P-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "b559312943ddbc2e75e9ddb939d4835c704adba298e580948379f73864d71e9e"
+    },
+    "v-long|2XL|jump": {
+      "code": "MW-U04-J-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "d96bc686f106f26fe19bb0c9d99ec9606f4955136d3f360ce0d964441fa36242"
+    },
+    "v-long|3XL|loose": {
+      "code": "MW-U04-P-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "a0c70b74b4811721c27f13c5164f9c0563f4137c75f452ea27227363e8f0cbd4"
+    },
+    "v-long|3XL|jump": {
+      "code": "MW-U04-J-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "2d5d86722c2281ff28c36e951d75f185fd9c0f64f43d4894d6eebe1816aed593"
+    },
+    "v-long|4XL|loose": {
+      "code": "MW-U04-P-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "5bd85862b262754ab7d57da9c622a11bd0c7d09ce513893d767a8573843cebc5"
+    },
+    "v-long|4XL|jump": {
+      "code": "MW-U04-J-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "d6228ccd468e8e3f36a1e090efbcf53c81f45c198d9c611f36014f2a9b113cf8"
+    },
+    "v-long|5XL|loose": {
+      "code": "MW-U04-P-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "c6fa832a98853f61ba2753f423ead0d3ed8a0ed2fc2712f038e1ccf81dc09074"
+    },
+    "v-long|5XL|jump": {
+      "code": "MW-U04-J-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "15da44354c67f64fbd502ad4815899a70e7e61542ac6cc0b4c38717344a76d8e"
+    },
+    "v-long|6XL|loose": {
+      "code": "MW-U04-P-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "b1bee75974c4999fbd45f8e75c705f6641df259dcdd07bae8217a8877ae6bbe9"
+    },
+    "v-long|6XL|jump": {
+      "code": "MW-U04-J-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "cd605beb5dce8ea03cfc552ed037c56e50b339e4a466c72a0498fcc7e64cf66e"
+    },
+    "v-short|S|loose": {
+      "code": "MW-U03-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "901983faf04eedfd861a37cae43137121df30dbd55a51605368f3e6c7b78b642"
+    },
+    "v-short|M|loose": {
+      "code": "MW-U03-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "ac37c7bdf52abfc18b37c698dfa8b7dabff614dc5cdd944a0f55be44bbf04922"
+    },
+    "v-short|L|loose": {
+      "code": "MW-U03-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "83c6fd04a6bc0594efa4b43c26dff347182ff81c72c8f98f90406c1ec97f99f9"
+    },
+    "v-short|XL|loose": {
+      "code": "MW-U03-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "424a9d055767a3b71fd816c6a08376844d4ca7b2dcebde301d9438c4280e48cb"
+    },
+    "v-short|2XL|loose": {
+      "code": "MW-U03-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "e6c027237c359f49557adca4a9f4e1b5d222e84728f2b40b09d9720ce7a948a9"
+    },
+    "v-short|3XL|loose": {
+      "code": "MW-U03-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "027935d0b92c91b0d59063264fc68cf7e7241780882eb9fe221c8d6aa0d2a72a"
+    },
+    "v-short|4XL|loose": {
+      "code": "MW-U03-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "3a61b6bf89e1595b370ab7e351d12cad1c5cdb5759c6807c7853ab70f5c3cfff"
+    },
+    "v-short|5XL|loose": {
+      "code": "MW-U03-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "ca4ac4c068a8d803065639e4e490386e2e9e55662631cbd31bf7a990112fec99"
+    },
+    "v-short|6XL|loose": {
+      "code": "MW-U03-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "1c22d6cee6b8aba14146705886dde5410a69bdadc12677c93fb9f3f4e7263157"
+    },
+    "kids-small|S|loose": {
+      "code": "MW-KS01-S",
+      "approved": true,
+      "size": [
+        21.6,
+        17
+      ],
+      "digest": "e116beb66c4d6eec036fd297c601e9dc8ea0e255a1d10765f907fc9631de942d"
+    },
+    "kids-small|M|loose": {
+      "code": "MW-KS01-M",
+      "approved": true,
+      "size": [
+        23.4,
+        18
+      ],
+      "digest": "0cf16b90a2e64cea8e723a00a6a7a8d3bc768c7d1b5f490d11fccc396a585ada"
+    },
+    "kids-small|L|loose": {
+      "code": "MW-KS01-L",
+      "approved": true,
+      "size": [
+        25.2,
+        19
+      ],
+      "digest": "f32b905b226acaa5f349178a342497807d18c2e3d64fb6715340fe6ba964cb4d"
+    },
+    "kids-small|XL|loose": {
+      "code": "MW-KS01-XL",
+      "approved": true,
+      "size": [
+        27,
+        20
+      ],
+      "digest": "bdcbed45ca501a59888e2e4943aab09b41620565efa422fad08ec09b17ebbd87"
+    },
+    "kids-small-crew-long|S|loose": {
+      "code": "MW-KS02-S",
+      "approved": true,
+      "size": [
+        21.6,
+        17
+      ],
+      "digest": "c8a950dd2c2bcb487566863eae9de3f0c8ac408b09b2b37a8fa384ceca0ac332"
+    },
+    "kids-small-crew-long|M|loose": {
+      "code": "MW-KS02-M",
+      "approved": true,
+      "size": [
+        23.4,
+        18
+      ],
+      "digest": "b48947f41486d142b5a4f0ecf648ad7095f7df385be8c3ecdbee2d342008049e"
+    },
+    "kids-small-crew-long|L|loose": {
+      "code": "MW-KS02-L",
+      "approved": true,
+      "size": [
+        25.2,
+        19
+      ],
+      "digest": "bdcf85f46d991d3aa68d1f709be5f971b29f26deb8179ac6ed6f1ff4458279ab"
+    },
+    "kids-small-crew-long|XL|loose": {
+      "code": "MW-KS02-XL",
+      "approved": true,
+      "size": [
+        27,
+        20
+      ],
+      "digest": "67cce85e9fc6d8baf388a2e79932a3df047190ca7ff6b68287e4ec6da9787a83"
+    },
+    "kids-small-v-short|S|loose": {
+      "code": "MW-KS03-S",
+      "approved": true,
+      "size": [
+        21.6,
+        17
+      ],
+      "digest": "cff4d6ae692964ef6bc5d756ba84ee86bdb9850e3d2a211c56ce395f9c54047f"
+    },
+    "kids-small-v-short|M|loose": {
+      "code": "MW-KS03-M",
+      "approved": true,
+      "size": [
+        23.4,
+        18
+      ],
+      "digest": "599408567c282c4a6a8621c06ad133f03e0ceac0a14b4a1dd2a5069ca52ff50c"
+    },
+    "kids-small-v-short|L|loose": {
+      "code": "MW-KS03-L",
+      "approved": true,
+      "size": [
+        25.2,
+        19
+      ],
+      "digest": "93417ed3bb269f885065a15b2a585a66d88ccf5a18691773353937a36bf4e50b"
+    },
+    "kids-small-v-short|XL|loose": {
+      "code": "MW-KS03-XL",
+      "approved": true,
+      "size": [
+        27,
+        20
+      ],
+      "digest": "0a891b67e7aaca4135079a1cda1d7b1281d9e94543c7a2e1c74dba031517820b"
+    },
+    "kids-small-v-long|S|loose": {
+      "code": "MW-KS04-S",
+      "approved": true,
+      "size": [
+        21.6,
+        17
+      ],
+      "digest": "25625d5e3315e5861e4d8a4f5642a47ccbaf8073263d3033bb318a52dde52381"
+    },
+    "kids-small-v-long|M|loose": {
+      "code": "MW-KS04-M",
+      "approved": true,
+      "size": [
+        23.4,
+        18
+      ],
+      "digest": "7564b8fa905629d388f455b9014061ca8f085aa269653b264dc97defde2fb4b4"
+    },
+    "kids-small-v-long|L|loose": {
+      "code": "MW-KS04-L",
+      "approved": true,
+      "size": [
+        25.2,
+        19
+      ],
+      "digest": "91f266dbddd35c65b28c8da5bf8912c7073232c8e415263ed025d6d3773b171c"
+    },
+    "kids-small-v-long|XL|loose": {
+      "code": "MW-KS04-XL",
+      "approved": true,
+      "size": [
+        27,
+        20
+      ],
+      "digest": "d9e01483fdd7b7b7f2c15531865d4f5fafea60b5043c8eb492e119c88c972fdf"
+    },
+    "kids-big|S|loose": {
+      "code": "MW-KB01-S",
+      "approved": true,
+      "size": [
+        28.8,
+        21
+      ],
+      "digest": "32bf7cc387c47f4b40d07ee3ef7b5c800cb5e36440a4583144310d788dca8825"
+    },
+    "kids-big|M|loose": {
+      "code": "MW-KB01-M",
+      "approved": true,
+      "size": [
+        30.6,
+        22
+      ],
+      "digest": "e7c13f759d1694b6b7bcb20490981078b437d3e1caaf059b3dd625d3aa65de29"
+    },
+    "kids-big|L|loose": {
+      "code": "MW-KB01-L",
+      "approved": true,
+      "size": [
+        32.4,
+        23
+      ],
+      "digest": "6c6e2c254a9fd18ff4731be77b7acdabc348885f37e48518758eb8b9755955e7"
+    },
+    "kids-big|XL|loose": {
+      "code": "MW-KB01-XL",
+      "approved": true,
+      "size": [
+        34.2,
+        24
+      ],
+      "digest": "94ad0f44aa6585bacf655da79a1fb3380019943714dd4f4c26a4719938d31455"
+    },
+    "kids-big-crew-long|S|loose": {
+      "code": "MW-KB02-S",
+      "approved": true,
+      "size": [
+        28.8,
+        21
+      ],
+      "digest": "1a819dc6f434c8f50ee82337490af97e2dfdb9b41f424ffd80c4988cea6678c5"
+    },
+    "kids-big-crew-long|M|loose": {
+      "code": "MW-KB02-M",
+      "approved": true,
+      "size": [
+        30.6,
+        22
+      ],
+      "digest": "b47d7e1b0876992104992437227dedc9e575fd36f8952642a0d184f26a37462b"
+    },
+    "kids-big-crew-long|L|loose": {
+      "code": "MW-KB02-L",
+      "approved": true,
+      "size": [
+        32.4,
+        23
+      ],
+      "digest": "026707787984c2259cccb3c44e89bf18d9df2d3355b113e488a202e76b554840"
+    },
+    "kids-big-crew-long|XL|loose": {
+      "code": "MW-KB02-XL",
+      "approved": true,
+      "size": [
+        34.2,
+        24
+      ],
+      "digest": "50c9aebc6acdeb3a73893c3765871909d1b710a01cee47dc8bdb9b25707bd5e6"
+    },
+    "kids-big-v-short|S|loose": {
+      "code": "MW-KB03-S",
+      "approved": true,
+      "size": [
+        28.8,
+        21
+      ],
+      "digest": "0c77e424d0f9178495fff740b4ca283bd731a5106ccfb589742819105d8f5e67"
+    },
+    "kids-big-v-short|M|loose": {
+      "code": "MW-KB03-M",
+      "approved": true,
+      "size": [
+        30.6,
+        22
+      ],
+      "digest": "a0fc460bbaf83ae003960d349d53d22c74c86884a3d08871411dcd7267b0b5f3"
+    },
+    "kids-big-v-short|L|loose": {
+      "code": "MW-KB03-L",
+      "approved": true,
+      "size": [
+        32.4,
+        23
+      ],
+      "digest": "aeb4207074fff6b98a129ec8ae367cab8798d46be329ddc5ba826439ac7a5fca"
+    },
+    "kids-big-v-short|XL|loose": {
+      "code": "MW-KB03-XL",
+      "approved": true,
+      "size": [
+        34.2,
+        24
+      ],
+      "digest": "93b0ad3db66eae4d50c48de8c9d6288b514307e4315e7e300ac3222820d6a9b1"
+    },
+    "kids-big-v-long|S|loose": {
+      "code": "MW-KB04-S",
+      "approved": true,
+      "size": [
+        28.8,
+        21
+      ],
+      "digest": "8b551c7d539b1f5cf737682f3a09ca37bb981cfeb69b46719f6f7d8305b5545b"
+    },
+    "kids-big-v-long|M|loose": {
+      "code": "MW-KB04-M",
+      "approved": true,
+      "size": [
+        30.6,
+        22
+      ],
+      "digest": "7e4d598243f20eed882f31b14bba7680457de885738717042f922277e5abe5d9"
+    },
+    "kids-big-v-long|L|loose": {
+      "code": "MW-KB04-L",
+      "approved": true,
+      "size": [
+        32.4,
+        23
+      ],
+      "digest": "2a086548431ed183bc52af2c05d3450a9df39b4dc68656d92766896e45889686"
+    },
+    "kids-big-v-long|XL|loose": {
+      "code": "MW-KB04-XL",
+      "approved": true,
+      "size": [
+        34.2,
+        24
+      ],
+      "digest": "599884e406e6c619c5636f88399912f06f82b66fe56b605bf129e095e71f18c3"
+    },
+    "polo-short|SS|loose": {
+      "code": "MW-P01-SS",
+      "approved": true,
+      "size": [
+        29.55,
+        25
+      ],
+      "digest": "c137ba7a1284fcf2603ab61328b464f264564806d373ec55867b467d2ba18859"
+    },
+    "polo-short|S|loose": {
+      "code": "MW-P01-S",
+      "approved": true,
+      "size": [
+        31.55,
+        26
+      ],
+      "digest": "ccac5cc5be7cbaf0eadf5ee9bdefca00e364152cb80971b1501ccccf05fd540d"
+    },
+    "polo-short|M|loose": {
+      "code": "MW-P01-M",
+      "approved": true,
+      "size": [
+        33.55,
+        27
+      ],
+      "digest": "42805e0b58e04d4fa9b3c661d777c4733c2bed8ecc771d46e029c136658b55a2"
+    },
+    "polo-short|L|loose": {
+      "code": "MW-P01-L",
+      "approved": true,
+      "size": [
+        35.55,
+        28
+      ],
+      "digest": "685d0c16605f2fc216e9378155f2b3a6b779c2004efc7f8f17a29cb748285af1"
+    },
+    "polo-short|Free Size|loose": {
+      "code": "MW-P01-FREE",
+      "approved": true,
+      "size": [
+        36.55,
+        28.5
+      ],
+      "digest": "d5405cd426bd0721306319dcf71592b49151b0ae50f6e10660c02202f640b347"
+    },
+    "polo-short|XL|loose": {
+      "code": "MW-P01-XL",
+      "approved": true,
+      "size": [
+        37.55,
+        29
+      ],
+      "digest": "bbc31703a56c8ee32ad5d21593eb64000edeec5eec6c9f2788ac58b422940952"
+    },
+    "polo-short|2XL|loose": {
+      "code": "MW-P01-2XL",
+      "approved": true,
+      "size": [
+        39.55,
+        30
+      ],
+      "digest": "70696826943cebe7672bce4887061d8f5ae205e1f843b76b35ea77f0f67b9aab"
+    },
+    "polo-short|3XL|loose": {
+      "code": "MW-P01-3XL",
+      "approved": true,
+      "size": [
+        41.55,
+        30
+      ],
+      "digest": "920350c6c5ff481a2a0e58a049443f6bb381a916e990c81e9ff5f0c61b6d93a5"
+    },
+    "polo-short|4XL|loose": {
+      "code": "MW-P01-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "e51977397704145236e41194dc743d733303568316edf93329720e6b3980d767"
+    },
+    "polo-short|5XL|loose": {
+      "code": "MW-P01-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "b5a72b78e3bda8339ccfa1447dd3d8059d3563278821f924800983ff80afed7a"
+    },
+    "polo-short|6XL|loose": {
+      "code": "MW-P01-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "8bbf3927245a0fad8ac7021c76a08da94fda9a7edb05db4482bc06ba6ec06021"
+    },
+    "polo-short-rib|SS|loose": {
+      "code": "MW-P02-SS",
+      "approved": true,
+      "size": [
+        29.55,
+        25
+      ],
+      "digest": "7ddfbc7cde549d6377d3c677a96d8d13d3eb1bc486dad3ff7aa38d0fa7614dab"
+    },
+    "polo-short-rib|S|loose": {
+      "code": "MW-P02-S",
+      "approved": true,
+      "size": [
+        31.55,
+        26
+      ],
+      "digest": "50c792f3f76ba5ed6554225dd91dcab6064f81ff0b77fb4226a486fbbb2fd75d"
+    },
+    "polo-short-rib|M|loose": {
+      "code": "MW-P02-M",
+      "approved": true,
+      "size": [
+        33.55,
+        27
+      ],
+      "digest": "13262293284c0dae857f757e4db9c7830d2280b771d6639710492d800d791496"
+    },
+    "polo-short-rib|L|loose": {
+      "code": "MW-P02-L",
+      "approved": true,
+      "size": [
+        35.55,
+        28
+      ],
+      "digest": "a32220b78539e03d335be027f0a29fc727b36324312853ebbe56dc7f04dabdc8"
+    },
+    "polo-short-rib|Free Size|loose": {
+      "code": "MW-P02-FREE",
+      "approved": true,
+      "size": [
+        36.55,
+        28.5
+      ],
+      "digest": "20bdb89a23298f7eebf861a0ac8f30661be5d0f8747c3b5541169d615a4f295a"
+    },
+    "polo-short-rib|XL|loose": {
+      "code": "MW-P02-XL",
+      "approved": true,
+      "size": [
+        37.55,
+        29
+      ],
+      "digest": "0ee7dd7f734273930ee9ebf52d2c092d554ff4abad170187f6db556900fac616"
+    },
+    "polo-short-rib|2XL|loose": {
+      "code": "MW-P02-2XL",
+      "approved": true,
+      "size": [
+        39.55,
+        30
+      ],
+      "digest": "7f14dd441c51e05a4c968ebf6fbf201ac9b3b04b7a1acf23ec3889d95ea0d739"
+    },
+    "polo-short-rib|3XL|loose": {
+      "code": "MW-P02-3XL",
+      "approved": true,
+      "size": [
+        41.55,
+        30
+      ],
+      "digest": "4d179b75f4bd82d0f5ca9d5df4584023bb7fe1a3ed1b1c4eddf462ff680477a9"
+    },
+    "polo-short-rib|4XL|loose": {
+      "code": "MW-P02-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "42ab383013fcbc6fb6344afed1c91f6f27f7e3c8dcb0be755201885ca159096b"
+    },
+    "polo-short-rib|5XL|loose": {
+      "code": "MW-P02-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "ca1803efe7256f6339987336b8f70723555b57e9bc90aeedef2575ae8b666243"
+    },
+    "polo-short-rib|6XL|loose": {
+      "code": "MW-P02-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "5eeec46efd865dd1f97cc686b49241b748e82c6d991d720f4e7c492124d8fd80"
+    },
+    "polo-long|SS|loose": {
+      "code": "MW-P03-SS",
+      "approved": true,
+      "size": [
+        29.55,
+        25
+      ],
+      "digest": "34322583f081e92ad2e287d2fc8bfd2b8d42fdd0864a90d98a77157bf8880c72"
+    },
+    "polo-long|S|loose": {
+      "code": "MW-P03-S",
+      "approved": true,
+      "size": [
+        31.55,
+        26
+      ],
+      "digest": "357b587978da6745c3276a0038352298a759ff203cb090cf3344a538727f98c0"
+    },
+    "polo-long|M|loose": {
+      "code": "MW-P03-M",
+      "approved": true,
+      "size": [
+        33.55,
+        27
+      ],
+      "digest": "7dcc644794d9cfe7815da2abf1bb591a6a9bba9e0823bb1d3440a909e6400485"
+    },
+    "polo-long|L|loose": {
+      "code": "MW-P03-L",
+      "approved": true,
+      "size": [
+        35.55,
+        28
+      ],
+      "digest": "b67c8b8b04e4c0f497d54e28be17c0b36a0068906d26cd081e0a0653a4b1aaed"
+    },
+    "polo-long|Free Size|loose": {
+      "code": "MW-P03-FREE",
+      "approved": true,
+      "size": [
+        36.55,
+        28.5
+      ],
+      "digest": "2a6d86d9645e730d4790ac2786f19e488e8e84aab5b67a8340ef22f8341c448c"
+    },
+    "polo-long|XL|loose": {
+      "code": "MW-P03-XL",
+      "approved": true,
+      "size": [
+        37.55,
+        29
+      ],
+      "digest": "74bc5d5fb81086419463db7a1bdf137880a02197f3c657baa1de1ac241bd734c"
+    },
+    "polo-long|2XL|loose": {
+      "code": "MW-P03-2XL",
+      "approved": true,
+      "size": [
+        39.55,
+        30
+      ],
+      "digest": "1e8b6575cafc55d2884d7aa12a8254bc1b41677b1e2db48d6488843d4847a990"
+    },
+    "polo-long|3XL|loose": {
+      "code": "MW-P03-3XL",
+      "approved": true,
+      "size": [
+        41.55,
+        30
+      ],
+      "digest": "8617fc06e435333d176f6b77dc36b08c6b2b33e3af46dd8462daa69138ba1359"
+    },
+    "polo-long|4XL|loose": {
+      "code": "MW-P03-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "9801b53f5fa70fd67357dee51c569e563794d946cff62e0ee7d052740ebda5fb"
+    },
+    "polo-long|5XL|loose": {
+      "code": "MW-P03-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "6a178c5137ec5957360fc02e69cb4d08e94dcaa3b7638fd2dcdfd98eb4845411"
+    },
+    "polo-long|6XL|loose": {
+      "code": "MW-P03-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "7e13d1c3e8053b3b18ef9d658d0ff320570be729d82f1fec30e93fd32a1d8d58"
+    },
+    "polo-long-rib|SS|loose": {
+      "code": "MW-P04-SS",
+      "approved": true,
+      "size": [
+        29.55,
+        25
+      ],
+      "digest": "19fbfbc951e4b9b802a361c95449819a1e61018297c2973b5b99d49ba1068676"
+    },
+    "polo-long-rib|S|loose": {
+      "code": "MW-P04-S",
+      "approved": true,
+      "size": [
+        31.55,
+        26
+      ],
+      "digest": "91295889cfcd6c218db9a3a021491760aa0d22eb88920392bc9f50f62a4ce4ab"
+    },
+    "polo-long-rib|M|loose": {
+      "code": "MW-P04-M",
+      "approved": true,
+      "size": [
+        33.55,
+        27
+      ],
+      "digest": "ceedde172fc1095d7adda2ee9e38dfafa5685b492ceb5027421af86f61c47eea"
+    },
+    "polo-long-rib|L|loose": {
+      "code": "MW-P04-L",
+      "approved": true,
+      "size": [
+        35.55,
+        28
+      ],
+      "digest": "27e76acbaedc6cd4c548c36745f0ab84088c47a1a4a6aceeb69e0a6e54a41452"
+    },
+    "polo-long-rib|Free Size|loose": {
+      "code": "MW-P04-FREE",
+      "approved": true,
+      "size": [
+        36.55,
+        28.5
+      ],
+      "digest": "51ba72055eeb7469464bca62a748e4a87b859497ef5dedee4899ef835a94f594"
+    },
+    "polo-long-rib|XL|loose": {
+      "code": "MW-P04-XL",
+      "approved": true,
+      "size": [
+        37.55,
+        29
+      ],
+      "digest": "db5d054d46a0cdd097236f929fe61ffc0ee4efe15fba39dba7c09d0bbe235909"
+    },
+    "polo-long-rib|2XL|loose": {
+      "code": "MW-P04-2XL",
+      "approved": true,
+      "size": [
+        39.55,
+        30
+      ],
+      "digest": "df3659e7a041bc21efcda033f79644f7f10869425d0d8513e534ede50d8cd24e"
+    },
+    "polo-long-rib|3XL|loose": {
+      "code": "MW-P04-3XL",
+      "approved": true,
+      "size": [
+        41.55,
+        30
+      ],
+      "digest": "46d4f7e1e590ec651fd0ddd67efde6ced29667161550c1cccd17d6ab2a6840a0"
+    },
+    "polo-long-rib|4XL|loose": {
+      "code": "MW-P04-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "16e069b080bbf04733c91cc93d779c6a31e29071b3e381f82dd0598320ee55cf"
+    },
+    "polo-long-rib|5XL|loose": {
+      "code": "MW-P04-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "b24009c4b4b2748eb0bc85ca039cbb9534182c9b115f53dfb69406f5acf70d30"
+    },
+    "polo-long-rib|6XL|loose": {
+      "code": "MW-P04-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "d3955778ba36a4ef2da67b2926c5632230a3581e1442100aa026e4c15a038b91"
+    },
+    "polo-small-short|S|loose": {
+      "code": "MW-PS01-S",
+      "approved": true,
+      "size": [
+        24,
+        16.5
+      ],
+      "digest": "f9c5918c05d751795d8f277ef3c0ffb034dce558a69397466a24ea1c0ded5884"
+    },
+    "polo-small-short|M|loose": {
+      "code": "MW-PS01-M",
+      "approved": true,
+      "size": [
+        26,
+        17.5
+      ],
+      "digest": "98291408ea13138d762bb11df00192048c952f37d464ffc1d8a4819de566a6f2"
+    },
+    "polo-small-short|L|loose": {
+      "code": "MW-PS01-L",
+      "approved": true,
+      "size": [
+        28,
+        19.5
+      ],
+      "digest": "ffc171f131b4aeeee00503e609e2ca2a3ca40f877b0daab89a7b92c41741ddc4"
+    },
+    "polo-small-short|XL|loose": {
+      "code": "MW-PS01-XL",
+      "approved": true,
+      "size": [
+        30,
+        20.5
+      ],
+      "digest": "c6654db08345827a13e073e37979731e5c9064fc3afeec8fafd31e40a2557df8"
+    },
+    "polo-small-short-rib|S|loose": {
+      "code": "MW-PS02-S",
+      "approved": true,
+      "size": [
+        24,
+        16.5
+      ],
+      "digest": "d4e1c2fdde3f59911c79e6ebf6eca7f525f886d2f43148e62d9f07da00c6a0c8"
+    },
+    "polo-small-short-rib|M|loose": {
+      "code": "MW-PS02-M",
+      "approved": true,
+      "size": [
+        26,
+        17.5
+      ],
+      "digest": "259d01feea8ce581e7e9c56635f3b6b064906af26d6f137c450e41efb710222a"
+    },
+    "polo-small-short-rib|L|loose": {
+      "code": "MW-PS02-L",
+      "approved": true,
+      "size": [
+        28,
+        19.5
+      ],
+      "digest": "495a2383c4f5d2f219e20f52718bb762a697329b0cf3d8b7c7af8bc514bb9e4c"
+    },
+    "polo-small-short-rib|XL|loose": {
+      "code": "MW-PS02-XL",
+      "approved": true,
+      "size": [
+        30,
+        20.5
+      ],
+      "digest": "c297b8566363c1455df2958a6aa0d6fdac536d378e6e26a41ef58a62ae952cd6"
+    },
+    "polo-small-long|S|loose": {
+      "code": "MW-PS03-S",
+      "approved": true,
+      "size": [
+        24,
+        16.5
+      ],
+      "digest": "cb0605b4e2f1e4b435591e767436ed67883c72cd76736dee7244964e3ac86dcb"
+    },
+    "polo-small-long|M|loose": {
+      "code": "MW-PS03-M",
+      "approved": true,
+      "size": [
+        26,
+        17.5
+      ],
+      "digest": "d12cc401c7724c580dfbacd3430971cc8272eeefa795352d4101378645c92d2b"
+    },
+    "polo-small-long|L|loose": {
+      "code": "MW-PS03-L",
+      "approved": true,
+      "size": [
+        28,
+        19.5
+      ],
+      "digest": "1392b2a90ad6e4eb52a1284e968ca9248f4498b5ee193feeded887f32dfc4139"
+    },
+    "polo-small-long|XL|loose": {
+      "code": "MW-PS03-XL",
+      "approved": true,
+      "size": [
+        30,
+        20.5
+      ],
+      "digest": "d459563d73b0a41c88b641366922b720be64dec0285740e0f74d3143d3672b49"
+    },
+    "polo-small-long-rib|S|loose": {
+      "code": "MW-PS04-S",
+      "approved": true,
+      "size": [
+        24,
+        16.5
+      ],
+      "digest": "bd66ef1ef6912447437f5954692b58d8f5c5e1f7803859c62b7d36758cb27da0"
+    },
+    "polo-small-long-rib|M|loose": {
+      "code": "MW-PS04-M",
+      "approved": true,
+      "size": [
+        26,
+        17.5
+      ],
+      "digest": "336916b75056075e21fe959e6a3348cb124f13546b22699d2396bd312595d2aa"
+    },
+    "polo-small-long-rib|L|loose": {
+      "code": "MW-PS04-L",
+      "approved": true,
+      "size": [
+        28,
+        19.5
+      ],
+      "digest": "96f48800e84fc251b705d9a56bb851eb3c6ae870dced4aee974f890132d3303a"
+    },
+    "polo-small-long-rib|XL|loose": {
+      "code": "MW-PS04-XL",
+      "approved": true,
+      "size": [
+        30,
+        20.5
+      ],
+      "digest": "6a7cd75ccb700ee5096eccf801680f8b17771c05a8e13bc945166708d9369c11"
+    },
+    "polo-big-short|S|loose": {
+      "code": "MW-PB01-S",
+      "approved": true,
+      "size": [
+        32,
+        21
+      ],
+      "digest": "6500265bce1372f06285229cf7cf605dd4f36e91133394ca89c0e9e158bb6673"
+    },
+    "polo-big-short|M|loose": {
+      "code": "MW-PB01-M",
+      "approved": true,
+      "size": [
+        34,
+        22
+      ],
+      "digest": "77d7598cfcb5399341930c6853a36854310cf131e7b9e14f660aff8c63abc0a2"
+    },
+    "polo-big-short|L|loose": {
+      "code": "MW-PB01-L",
+      "approved": true,
+      "size": [
+        36,
+        23
+      ],
+      "digest": "f02c15f552b2782304c5bc5919a97d2e9ca686af221c8a373eda1882c8625e30"
+    },
+    "polo-big-short|XL|loose": {
+      "code": "MW-PB01-XL",
+      "approved": true,
+      "size": [
+        38,
+        24
+      ],
+      "digest": "5e991f91c0f6c2b4d9322943aa8d7e12aec98d889966d4b3f33c7b5c2b324783"
+    },
+    "polo-big-short-rib|S|loose": {
+      "code": "MW-PB02-S",
+      "approved": true,
+      "size": [
+        32,
+        21
+      ],
+      "digest": "0318f291bc8c96269ae8e6a926f5e4358673bf11cd35c93debbc2eb578a8b3c6"
+    },
+    "polo-big-short-rib|M|loose": {
+      "code": "MW-PB02-M",
+      "approved": true,
+      "size": [
+        34,
+        22
+      ],
+      "digest": "4f92ce3b03a6c495a6e0aac5d15dabc6a7ba866042dd5334a19d9878f3bc3376"
+    },
+    "polo-big-short-rib|L|loose": {
+      "code": "MW-PB02-L",
+      "approved": true,
+      "size": [
+        36,
+        23
+      ],
+      "digest": "afb71f07e87c00ea3e1ba5edd435df1d43f04d6997dcdf5b70573a65a3747c7a"
+    },
+    "polo-big-short-rib|XL|loose": {
+      "code": "MW-PB02-XL",
+      "approved": true,
+      "size": [
+        38,
+        24
+      ],
+      "digest": "5df5592f0d487169bedc4512c4e491f116a1ba98dc257a229eca9742053afc28"
+    },
+    "polo-big-long|S|loose": {
+      "code": "MW-PB03-S",
+      "approved": true,
+      "size": [
+        32,
+        21
+      ],
+      "digest": "5897a0971dd4174081cfbcc5772a0620b28c6b5e3ce2694b4ab60742d8717989"
+    },
+    "polo-big-long|M|loose": {
+      "code": "MW-PB03-M",
+      "approved": true,
+      "size": [
+        34,
+        22
+      ],
+      "digest": "267de139baff916b5c22ab8ce67227eddf2a6e0ccc4c2bd7200f52480348a868"
+    },
+    "polo-big-long|L|loose": {
+      "code": "MW-PB03-L",
+      "approved": true,
+      "size": [
+        36,
+        23
+      ],
+      "digest": "9f4df68503d2edb863489b736504e217fd4e1bf19d90f8bb49a78d840bee0a5e"
+    },
+    "polo-big-long|XL|loose": {
+      "code": "MW-PB03-XL",
+      "approved": true,
+      "size": [
+        38,
+        24
+      ],
+      "digest": "7e1fa64b45e56a2a137b5d45af3928cf869b3a9d14d03ccc1335e2085dd0faac"
+    },
+    "polo-big-long-rib|S|loose": {
+      "code": "MW-PB04-S",
+      "approved": true,
+      "size": [
+        32,
+        21
+      ],
+      "digest": "0bd08388ebba1057f71d71b25e0f39f68942d4584e24ea2378fc33eb16a3e6af"
+    },
+    "polo-big-long-rib|M|loose": {
+      "code": "MW-PB04-M",
+      "approved": true,
+      "size": [
+        34,
+        22
+      ],
+      "digest": "15a0a707e650d8f6004e235112f7e622ddfb2827b732290bd2ef71374cddd58d"
+    },
+    "polo-big-long-rib|L|loose": {
+      "code": "MW-PB04-L",
+      "approved": true,
+      "size": [
+        36,
+        23
+      ],
+      "digest": "38bdd81f27581a85abe15aea5672470fa2deca6d7efb30337508d5748673733e"
+    },
+    "polo-big-long-rib|XL|loose": {
+      "code": "MW-PB04-XL",
+      "approved": true,
+      "size": [
+        38,
+        24
+      ],
+      "digest": "dc361d30af0b5239c829b5aa93861dfb78d6a85067522bb509f54ed49aecdcb0"
+    },
+    "raglan-round-short|S|loose": {
+      "code": "MW-R01-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "2b2416b8b60a819f4b681f98699915f050efb57c0ea8a0ef08bde9be1c29db4e"
+    },
+    "raglan-round-short|M|loose": {
+      "code": "MW-R01-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "7397f6780c7697d9de8ac589b36135cc8f21524527bbe184ed82b00bb619ff3c"
+    },
+    "raglan-round-short|L|loose": {
+      "code": "MW-R01-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "43d08d8936e044e3921b95b6217244991ba564a4288ebed4bec0e21882d66293"
+    },
+    "raglan-round-short|XL|loose": {
+      "code": "MW-R01-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "f99e3676d529bc452ec60791125b7762dd07041a9ec9447a31e85103fd77defd"
+    },
+    "raglan-round-short|2XL|loose": {
+      "code": "MW-R01-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "e38d32e13017f1e0517b43fd710571958cd0a7c8eb978468b18fd0d003aa0dbe"
+    },
+    "raglan-round-short|3XL|loose": {
+      "code": "MW-R01-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "5b6e8f341e8bcf6897473a7e2f62cbfe2ee923a4cd8cf6506e2f12339c4530c5"
+    },
+    "raglan-round-short|4XL|loose": {
+      "code": "MW-R01-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "383e856bbe9b62533da9f21f9e93edc8a14c18ddc8270023071980cc83dc6915"
+    },
+    "raglan-round-short|5XL|loose": {
+      "code": "MW-R01-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "ee7a1a3b5d515ef6b52df059b8539592a2d59350aea13068d099c00d832f39e6"
+    },
+    "raglan-round-short|6XL|loose": {
+      "code": "MW-R01-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "80fa9d6ced382db8f92a2a83ccab6cb49cecf52f6aa2e401bad7020429179561"
+    },
+    "raglan-v-short|S|loose": {
+      "code": "MW-R02-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "1d48f0f27972a1ab12275a1276d630a31572e376d91418aa6ecda9cd49422cb8"
+    },
+    "raglan-v-short|M|loose": {
+      "code": "MW-R02-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "0c06ae2cc153f769d13586f15e8792af3590331f3f2758f6b86cd933ca7358a0"
+    },
+    "raglan-v-short|L|loose": {
+      "code": "MW-R02-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "20d0f86a1a38f3ecbabfbbd79a38ac98d0fa5d7eb5d675a0c5884263ec4e0188"
+    },
+    "raglan-v-short|XL|loose": {
+      "code": "MW-R02-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "3fd94c97484f3877417b014b9664a7b0855df93c9fd85e4df116b267309aa52b"
+    },
+    "raglan-v-short|2XL|loose": {
+      "code": "MW-R02-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "42982101728f76ca972c26b8b25754538ff18834c2015c84f67dd05912a34406"
+    },
+    "raglan-v-short|3XL|loose": {
+      "code": "MW-R02-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "362f7122974586ad52153070522bee388ebb3a71af3851ee0dad284eb16b5698"
+    },
+    "raglan-v-short|4XL|loose": {
+      "code": "MW-R02-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "1274e206b8b193fd9d7798b9d17a62674b8ffa7bfb1776d452f5baed54295dad"
+    },
+    "raglan-v-short|5XL|loose": {
+      "code": "MW-R02-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "74c5290e483eef281a84bb8bc3fecc2de79fbc02c4abc3e485a27f4079584790"
+    },
+    "raglan-v-short|6XL|loose": {
+      "code": "MW-R02-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "5adfbba262fe4061a5b1f2b56763b26bc88addd569e1bdcf554bff305c4618f1"
+    },
+    "raglan-collar-round-short|S|loose": {
+      "code": "MW-R03-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "7488494f5d62ee15346140e848c5299158426668cea4a27d7a7de6c7104ebd68"
+    },
+    "raglan-collar-round-short|M|loose": {
+      "code": "MW-R03-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "7b4f80e9009a707170582d8759065d64ec06c856a1c0e0f08905b17baddfc5f8"
+    },
+    "raglan-collar-round-short|L|loose": {
+      "code": "MW-R03-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "81c85ebc073e0e2d3f18c5a47368e4d89aef1bc1a63a92d0891517e331388872"
+    },
+    "raglan-collar-round-short|XL|loose": {
+      "code": "MW-R03-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "cfb9d932c8150e3025d725ab3954f770e3a543da5b514d47b84fb3fc7ad62230"
+    },
+    "raglan-collar-round-short|2XL|loose": {
+      "code": "MW-R03-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "985afec11f64315e8a6ebf92fe37b611118222e59ccbb14ae431a3de69262266"
+    },
+    "raglan-collar-round-short|3XL|loose": {
+      "code": "MW-R03-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "9e824313707a55ef8ab1b242fa8875ca9cd733f627545d07cf3e4febc61b0d22"
+    },
+    "raglan-collar-round-short|4XL|loose": {
+      "code": "MW-R03-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "4242de3544be84a40f129597403f9769063828b9507cf9ee275c24b4b3c5f874"
+    },
+    "raglan-collar-round-short|5XL|loose": {
+      "code": "MW-R03-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "c67ecd806dfd32ba875fdd68d5c504defabb572c45cd6b533aef3f62b0d02939"
+    },
+    "raglan-collar-round-short|6XL|loose": {
+      "code": "MW-R03-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "186b09b021de8fd4aa72ecfd241af8e73c6b4debe469c2ef40c1e81132357d9f"
+    },
+    "raglan-collar-v-short|S|loose": {
+      "code": "MW-R04-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "a30d7f529395f24750ebca10fd9ca7dfb8de47ec2cc10dbd5d9d63414a9cd244"
+    },
+    "raglan-collar-v-short|M|loose": {
+      "code": "MW-R04-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "4d10c8ddcf98668a54d4afb58ee6b7d015e81287f6a9ea767add4dfedbdd4b4d"
+    },
+    "raglan-collar-v-short|L|loose": {
+      "code": "MW-R04-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "2578358d6925e4d09757b315eecb8fe7cc3b417600cac79abb28e1441ad100ef"
+    },
+    "raglan-collar-v-short|XL|loose": {
+      "code": "MW-R04-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "33b03ac2f25adc6db19d6043fdd0d7cadbbceea2d1cc8f81b87b6fd4a2abf41f"
+    },
+    "raglan-collar-v-short|2XL|loose": {
+      "code": "MW-R04-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "aa0e81e4b3d17e487bbcbd0bf0c4f7f69eed801a1acc3526a718b78c6bdd9245"
+    },
+    "raglan-collar-v-short|3XL|loose": {
+      "code": "MW-R04-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "ed8b5b7b285b6eb2242db689ce1cec9716de4068191a4f3577e0e6f36ed1497c"
+    },
+    "raglan-collar-v-short|4XL|loose": {
+      "code": "MW-R04-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "4b1e004b1e85e4e227cec777657269051f5e6581691ca3f6a09d3460ba2e0ce6"
+    },
+    "raglan-collar-v-short|5XL|loose": {
+      "code": "MW-R04-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "9755c8c161893e4c7e47b1c6975802821a882a5f12edf2dcb776b9f1ce449a61"
+    },
+    "raglan-collar-v-short|6XL|loose": {
+      "code": "MW-R04-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "9895c56053ccae5555fc2b61e2f1590a3f4a7d3583db9e0768188e51901a1577"
+    },
+    "raglan-polo-short|S|loose": {
+      "code": "MW-R05-S",
+      "approved": true,
+      "size": [
+        33,
+        22
+      ],
+      "digest": "ad2223b8592cb097ddcfd668990beaabb74b84dc1e03679a3c80161d86ff752e"
+    },
+    "raglan-polo-short|M|loose": {
+      "code": "MW-R05-M",
+      "approved": true,
+      "size": [
+        36,
+        24
+      ],
+      "digest": "8128ab6d58028873b7fb85c4f7768e433cc19f1031c680d2052ab6fce325da22"
+    },
+    "raglan-polo-short|L|loose": {
+      "code": "MW-R05-L",
+      "approved": true,
+      "size": [
+        40,
+        27
+      ],
+      "digest": "68a243a832235cd33f4079b5710fc49aae358ea121a5ebc1d7c96041a8a1443d"
+    },
+    "raglan-polo-short|XL|loose": {
+      "code": "MW-R05-XL",
+      "approved": true,
+      "size": [
+        44,
+        29
+      ],
+      "digest": "7f56ec94faa3ca074effe6266a6c3e25ba1fe7f67db09dc0edf4941a3913ba16"
+    },
+    "raglan-polo-short|2XL|loose": {
+      "code": "MW-R05-2XL",
+      "approved": true,
+      "size": [
+        48,
+        31
+      ],
+      "digest": "1a6c1878c04a7735bea4862ec5ae0009da73e8566b8037666a8a226f7e0d2d32"
+    },
+    "raglan-polo-short|3XL|loose": {
+      "code": "MW-R05-3XL",
+      "approved": true,
+      "size": [
+        52,
+        32
+      ],
+      "digest": "4ab63a3f1549a992c3e531bd85c90dc85305f7c28e1d100126ad22f429062cde"
+    },
+    "raglan-polo-short|4XL|loose": {
+      "code": "MW-R05-4XL",
+      "approved": true,
+      "size": [
+        56,
+        33
+      ],
+      "digest": "fc1b086e3f7b3c0bba178243a490deae52994846fcbcfd20e021535d9bcb95b1"
+    },
+    "raglan-polo-short|5XL|loose": {
+      "code": "MW-R05-5XL",
+      "approved": true,
+      "size": [
+        60,
+        33
+      ],
+      "digest": "5935cf622ae83483ed8fd7c67b118b23f631a569d74f24e61e68afec6012ebfa"
+    },
+    "raglan-polo-short|6XL|loose": {
+      "code": "MW-R05-6XL",
+      "approved": true,
+      "size": [
+        64,
+        33
+      ],
+      "digest": "aa922d3f463aefc35fdc735792ab0bf4a823a18e0e0e092405f9f728f9c4e7e8"
+    },
+    "raglan-collar-round-long|SS|loose": {
+      "code": "MW-R06-SS",
+      "approved": true,
+      "size": [
+        29.55,
+        25
+      ],
+      "digest": "ff5a416bce97e7bc905e17cd4df4b7d01ee5afb5f5210817c84b5c2a56b9e530"
+    },
+    "raglan-collar-round-long|S|loose": {
+      "code": "MW-R06-S",
+      "approved": true,
+      "size": [
+        31.55,
+        26
+      ],
+      "digest": "5ed865850c2b20826fca9ede2edfaa8eebdce2ad81a0cbcb3fb332d9aacc4043"
+    },
+    "raglan-collar-round-long|M|loose": {
+      "code": "MW-R06-M",
+      "approved": true,
+      "size": [
+        33.55,
+        27
+      ],
+      "digest": "0d64aad5d5ef585e515664fc20fbf1fea44657a7314d330dc27bd881e2d91637"
+    },
+    "raglan-collar-round-long|L|loose": {
+      "code": "MW-R06-L",
+      "approved": true,
+      "size": [
+        35.55,
+        28
+      ],
+      "digest": "2129b1c8e3db06fab15cedec9ad31e28bdc93ba40e1a1460ac18e169b03f95d4"
+    },
+    "raglan-collar-round-long|Free Size|loose": {
+      "code": "MW-R06-FREE",
+      "approved": true,
+      "size": [
+        36.55,
+        28.5
+      ],
+      "digest": "ad354170840f6fe1448b3d0f742ad685dcf63d93e8cca5ec2644657ee424c1f0"
+    },
+    "raglan-collar-round-long|XL|loose": {
+      "code": "MW-R06-XL",
+      "approved": true,
+      "size": [
+        37.55,
+        29
+      ],
+      "digest": "3132288ecf25dc7c479115ade45434c8a1be7fbb1826d7715f773f2e2f7811c9"
+    },
+    "raglan-collar-round-long|2XL|loose": {
+      "code": "MW-R06-2XL",
+      "approved": true,
+      "size": [
+        39.55,
+        30
+      ],
+      "digest": "e47a25b98aa395d6df747925634084f98df59cfb3bc23348174549665d19e003"
+    },
+    "raglan-collar-round-long|3XL|loose": {
+      "code": "MW-R06-3XL",
+      "approved": true,
+      "size": [
+        41.55,
+        31
+      ],
+      "digest": "cdfac47661f66f83e664c98c47f0aa24bca78cf3f97fda07e0a2604f630230e8"
+    },
+    "raglan-collar-round-long|4XL|loose": {
+      "code": "MW-R06-4XL",
+      "approved": true,
+      "size": [
+        43.55,
+        32
+      ],
+      "digest": "46f9cb7e0805bb812b305088d6f88cfd5bdba99b9f40183fad0f15a80a12393f"
+    },
+    "raglan-collar-round-long|5XL|loose": {
+      "code": "MW-R06-5XL",
+      "approved": true,
+      "size": [
+        45.55,
+        33
+      ],
+      "digest": "dec6344e4168ed7574c4d14ed7f7d3afbb2811e7489809ffbd3637f493f90f4b"
+    },
+    "raglan-collar-round-long|6XL|loose": {
+      "code": "MW-R06-6XL",
+      "approved": true,
+      "size": [
+        47.55,
+        34
+      ],
+      "digest": "8943fd355851ee83fb0e72d96dc04445f409b01aaf829fb16ee8db168d611787"
+    },
+    "raglan-collar-round-long-rib|SS|jump": {
+      "code": "MW-R07-SS",
+      "approved": true,
+      "size": [
+        29.55,
+        25
+      ],
+      "digest": "545b96ae7e867893be645b7c518f4288f1bbfb985acc897a36299ed07fb8fcf0"
+    },
+    "raglan-collar-round-long-rib|S|jump": {
+      "code": "MW-R07-S",
+      "approved": true,
+      "size": [
+        31.55,
+        26
+      ],
+      "digest": "a2755e0c638f6f097120d1f1ee8516a550719ff1c2a8cee50bc9200d87206995"
+    },
+    "raglan-collar-round-long-rib|M|jump": {
+      "code": "MW-R07-M",
+      "approved": true,
+      "size": [
+        33.55,
+        27
+      ],
+      "digest": "556217fc6b30c83526eb9653d18856f8a98171ed489b331d7facf4c24c153a73"
+    },
+    "raglan-collar-round-long-rib|L|jump": {
+      "code": "MW-R07-L",
+      "approved": true,
+      "size": [
+        35.55,
+        28
+      ],
+      "digest": "624d35289204248efd879f8e9e9ffe80f679d848c477e823c010c3493ea4448a"
+    },
+    "raglan-collar-round-long-rib|Free Size|jump": {
+      "code": "MW-R07-FREE",
+      "approved": true,
+      "size": [
+        36.55,
+        28.5
+      ],
+      "digest": "95a8f701b28985c3e6a98552cca93ee64a4ce1958c287a83fd519ed604070b5a"
+    },
+    "raglan-collar-round-long-rib|XL|jump": {
+      "code": "MW-R07-XL",
+      "approved": true,
+      "size": [
+        37.55,
+        29
+      ],
+      "digest": "506ea111b2a3ffb4a4c9585c1caeca78abe67af0f3e99efd375bbca834238208"
+    },
+    "raglan-collar-round-long-rib|2XL|jump": {
+      "code": "MW-R07-2XL",
+      "approved": true,
+      "size": [
+        39.55,
+        30
+      ],
+      "digest": "f585cc480fabee713f36d5f2f4d513ae06043044a8c63c6c91fc6c2272cc202b"
+    },
+    "raglan-collar-round-long-rib|3XL|jump": {
+      "code": "MW-R07-3XL",
+      "approved": true,
+      "size": [
+        41.55,
+        31
+      ],
+      "digest": "7315e16ec7e083da36fc68ec5f81a98f87de36b4d1cdd9361ac66eba3a882fc6"
+    },
+    "raglan-collar-round-long-rib|4XL|jump": {
+      "code": "MW-R07-4XL",
+      "approved": true,
+      "size": [
+        43.55,
+        32
+      ],
+      "digest": "a4c7cf8f151bcd62088acd4c06d9fed37d42bfaef5f7076206629285b88c327d"
+    },
+    "raglan-collar-round-long-rib|5XL|jump": {
+      "code": "MW-R07-5XL",
+      "approved": true,
+      "size": [
+        45.55,
+        33
+      ],
+      "digest": "b6eefe4f0197d2ed7767922adb6834919fb14070aaa285f0f4fb2abb8d7aa548"
+    },
+    "raglan-collar-round-long-rib|6XL|jump": {
+      "code": "MW-R07-6XL",
+      "approved": true,
+      "size": [
+        47.55,
+        34
+      ],
+      "digest": "389fcec2b3851f2cbf11af2d6b2a58a31b242e8047a1e5311e07b5d410bb2bbc"
+    },
+    "raglan-collar-v-long|SS|loose": {
+      "code": "MW-R08-SS",
+      "approved": true,
+      "size": [
+        29.55,
+        25
+      ],
+      "digest": "dc95f4ffc520e0606d4aaf40edebae5eb99b34c3be5f034f67756e2ec62cdafa"
+    },
+    "raglan-collar-v-long|S|loose": {
+      "code": "MW-R08-S",
+      "approved": true,
+      "size": [
+        31.55,
+        26
+      ],
+      "digest": "15415fad056ebcd38982c8b7e39f7486f44eee7f2a9ac6abbdbc0d5e5f77bef5"
+    },
+    "raglan-collar-v-long|M|loose": {
+      "code": "MW-R08-M",
+      "approved": true,
+      "size": [
+        33.55,
+        27
+      ],
+      "digest": "9d6885b84d4d81c0f032fbad360e0fbac58d6e729a406646cf45a88371edf606"
+    },
+    "raglan-collar-v-long|L|loose": {
+      "code": "MW-R08-L",
+      "approved": true,
+      "size": [
+        35.55,
+        28
+      ],
+      "digest": "84111928d1b137ffbbaa2d833d80ba7932195d7cd94cd206646015705ae121ae"
+    },
+    "raglan-collar-v-long|Free Size|loose": {
+      "code": "MW-R08-FREE",
+      "approved": true,
+      "size": [
+        36.55,
+        28.5
+      ],
+      "digest": "2622911ab4041799ace81de57fd93a6ed9fa730363791ce7d3369a8fb3f36f81"
+    },
+    "raglan-collar-v-long|XL|loose": {
+      "code": "MW-R08-XL",
+      "approved": true,
+      "size": [
+        37.55,
+        29
+      ],
+      "digest": "c69f11524df56f4cecc31a3635056d834a43a7743e0577bf23321962d454c662"
+    },
+    "raglan-collar-v-long|2XL|loose": {
+      "code": "MW-R08-2XL",
+      "approved": true,
+      "size": [
+        39.55,
+        30
+      ],
+      "digest": "00f47c5c25ba98d7c1cb04f37ec14a7eeea17926e7f3047ac8106bb83360fd8d"
+    },
+    "raglan-collar-v-long|3XL|loose": {
+      "code": "MW-R08-3XL",
+      "approved": true,
+      "size": [
+        41.55,
+        31
+      ],
+      "digest": "c6d687e0bbd5d73088d89658bd72562899a74e0b9fe22f2a6217c49a39129d99"
+    },
+    "raglan-collar-v-long|4XL|loose": {
+      "code": "MW-R08-4XL",
+      "approved": true,
+      "size": [
+        43.55,
+        32
+      ],
+      "digest": "07b17cb50ec225ffae36ca07069e92a3903a36526c4b0b90c03fa18249c1cbe4"
+    },
+    "raglan-collar-v-long|5XL|loose": {
+      "code": "MW-R08-5XL",
+      "approved": true,
+      "size": [
+        45.55,
+        33
+      ],
+      "digest": "19af69970d06a8b458ca0e4f86a411f69043773446a5d0066c4d9be352bafd53"
+    },
+    "raglan-collar-v-long|6XL|loose": {
+      "code": "MW-R08-6XL",
+      "approved": true,
+      "size": [
+        47.55,
+        34
+      ],
+      "digest": "d5156172a42f20f47bf737d955dec3e2aa46e660a9527757f431153cd30e011b"
+    },
+    "raglan-collar-v-long-rib|SS|jump": {
+      "code": "MW-R09-SS",
+      "approved": true,
+      "size": [
+        29.55,
+        25
+      ],
+      "digest": "9735f4bc517eb2e57c4a30863a30d1f6d6ae8ff7681ffc883f58a6ae975ec523"
+    },
+    "raglan-collar-v-long-rib|S|jump": {
+      "code": "MW-R09-S",
+      "approved": true,
+      "size": [
+        31.55,
+        26
+      ],
+      "digest": "19da7ad3437c53574866a359df97d8ad1f433fdf60a12e46081a533ebbc6048d"
+    },
+    "raglan-collar-v-long-rib|M|jump": {
+      "code": "MW-R09-M",
+      "approved": true,
+      "size": [
+        33.55,
+        27
+      ],
+      "digest": "7150ee085fdf1f8d09c35718c92f2a83b2b565dee34fd01f31f385bf2494e8a9"
+    },
+    "raglan-collar-v-long-rib|L|jump": {
+      "code": "MW-R09-L",
+      "approved": true,
+      "size": [
+        35.55,
+        28
+      ],
+      "digest": "ff6a0e3351a34cc80e5022754db2d7dde333686cfae542efd5f04d93d6f12f04"
+    },
+    "raglan-collar-v-long-rib|Free Size|jump": {
+      "code": "MW-R09-FREE",
+      "approved": true,
+      "size": [
+        36.55,
+        28.5
+      ],
+      "digest": "671aa60837203b740dfe610115e0223dfa80e1e321e5a0b7b495e9ab145bc23b"
+    },
+    "raglan-collar-v-long-rib|XL|jump": {
+      "code": "MW-R09-XL",
+      "approved": true,
+      "size": [
+        37.55,
+        29
+      ],
+      "digest": "9f490e64ce5741e685b4aaa10d4b111b32a6c84facf36c91fd5b5511765d7e65"
+    },
+    "raglan-collar-v-long-rib|2XL|jump": {
+      "code": "MW-R09-2XL",
+      "approved": true,
+      "size": [
+        39.55,
+        30
+      ],
+      "digest": "403815806d453800ca852cc2c33c4acbc6a3d6f077c8ddb72b0a2588cda35a0a"
+    },
+    "raglan-collar-v-long-rib|3XL|jump": {
+      "code": "MW-R09-3XL",
+      "approved": true,
+      "size": [
+        41.55,
+        31
+      ],
+      "digest": "8adca5f8f450a65872027bd1f54460fc93460bf1d1dc2c057b01883ca53a5b6a"
+    },
+    "raglan-collar-v-long-rib|4XL|jump": {
+      "code": "MW-R09-4XL",
+      "approved": true,
+      "size": [
+        43.55,
+        32
+      ],
+      "digest": "9e5a84fa68bad8ea388d9c8e3695b7d4032b9f916d0e91c626ccdbafbcb983ab"
+    },
+    "raglan-collar-v-long-rib|5XL|jump": {
+      "code": "MW-R09-5XL",
+      "approved": true,
+      "size": [
+        45.55,
+        33
+      ],
+      "digest": "a7953038e8b51f7a7131d2c68d06b23b6c5332300a7ce9ff90ab7c438e108ad6"
+    },
+    "raglan-collar-v-long-rib|6XL|jump": {
+      "code": "MW-R09-6XL",
+      "approved": true,
+      "size": [
+        47.55,
+        34
+      ],
+      "digest": "8e42f708699be19b2013676c3eb80c3a877eb418bf576625e0cf7c4e584972ee"
+    },
+    "oversize-crew-short|L|loose": {
+      "code": "MW-O01-L",
+      "approved": true,
+      "size": [
+        44,
+        28
+      ],
+      "digest": "9a00fb9d73ad6786f22f56fe756f054ea54782b1ee83a760665ee105cb628783"
+    },
+    "oversize-crew-short|XL|loose": {
+      "code": "MW-O01-XL",
+      "approved": true,
+      "size": [
+        46,
+        29
+      ],
+      "digest": "c686aec11bfad4a9afb891533d25958358c3d796629c71d85e0dc813600db2b9"
+    },
+    "oversize-crew-short|2XL|loose": {
+      "code": "MW-O01-2XL",
+      "approved": true,
+      "size": [
+        48,
+        30
+      ],
+      "digest": "a874a75312022edbacf22bcaf15626ef2cc7f0c52feb42605472e0df6256f025"
+    },
+    "women-slim-fit-crew-short|S|loose": {
+      "code": "MW-W01-S",
+      "approved": true,
+      "size": [
+        34,
+        20
+      ],
+      "digest": "e9b5d5ab1c9302f4b15b2267a0f426cb9c31e88133db64d8e57816c74de6628a"
+    },
+    "women-slim-fit-crew-short|M|loose": {
+      "code": "MW-W01-M",
+      "approved": true,
+      "size": [
+        36,
+        21
+      ],
+      "digest": "204833847e89b421f5e76584269ff9961fb8e39760c5bcc39c2eb496a61cd34f"
+    },
+    "women-slim-fit-crew-short|L|loose": {
+      "code": "MW-W01-L",
+      "approved": true,
+      "size": [
+        38,
+        22
+      ],
+      "digest": "bb0d4e0d22649c8c6a627294a9de113a8642cc3fc6d006e8295e9e8a8db09b96"
+    }
+  }
+}
