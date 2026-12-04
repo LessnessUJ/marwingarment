@@ -36,8 +36,22 @@ function oversizeSleeveSpec(){
  return {w:+(38*s[2]/22).toFixed(1),h:+(22*s[1]/28).toFixed(1)};
 }
 function oversizeBodyTransform(g,part){
- const s=OVERSIZE_SIZES[state.size]||OVERSIZE_SIZES.L,px=g.bodyW/s[3],py=(g.hem-g.topY)/(s[1]*2.54);
- return {part,ox:g.center,oy:g.topY,ang:0,px,py,posPx:px,posPy:py,poly:g.m.bodyPoly.map(a=>pt(g,...a)),maxW:s[3],maxH:s[1]*2.54};
+ const s=OVERSIZE_SIZES[state.size]||OVERSIZE_SIZES.L,px=g.bodyW/s[3],posPy=(g.hem-g.topY)/(s[1]*2.54);
+ // Keep placement calibrated to the photo but draw the artwork with a single
+ // base scale. Only the photographed torso gets lateral foreshortening.
+ return {part,ox:g.center,oy:g.topY,ang:0,px,py:px,posPx:px,posPy,torsoProjection:oversizeArtworkProjection,poly:g.m.bodyPoly.map(a=>pt(g,...a)),maxW:s[3],maxH:s[1]*2.54};
+}
+function oversizeArtworkProjection(flatWidth,x,w,h,rotation){
+ // Approximate the visible torso as a shallow cylindrical surface. Average
+ // the horizontal contraction over the artwork's rotated footprint, keeping
+ // the placement anchor and the physical pattern unchanged. Not a 3D mesh.
+ const half=flatWidth/2,edgeAngle=.70;
+ const horizontal=(Math.abs(w*Math.cos(rotation))+Math.abs(h*Math.sin(rotation)))/2;
+ const center=x-h*Math.sin(rotation)/2;
+ const lo=Math.max(-half,Math.min(half,center-horizontal));
+ const hi=Math.max(-half,Math.min(half,center+horizontal));
+ const k=edgeAngle/half;
+ return hi-lo>1e-6?(Math.sin(k*hi)-Math.sin(k*lo))/(k*(hi-lo)):Math.cos(k*lo);
 }
 function oversizeSleeveTrace(ctx,g,w,h,sign){
  const r=OVERSIZE_REFERENCE[g.view],left=sign<0,rail=r.seam[left?'left':'right'],end=r[left?'left':'right'][g.view==='front'?4:3];
