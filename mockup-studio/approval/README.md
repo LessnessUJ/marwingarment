@@ -21,3 +21,5 @@ V3.9.9 scopes preview-only L photo proportions and grading to adult Polo MW-P01�
 V3.9.10 changes only the reference silhouette for those same 36 previews to the supplied short-sleeve button-placket photo (MW-R05), without changing the per-size Preview grade. Current signatures: `polo-preview-placket-v310.json`. Previous snapshots remain archived.
 
 V3.9.11 reduces only the on-screen front/back and card Preview length of MW-P01–P04 by 2 inches at every size, including SS and Free Size. Width, actual production chart, 2D/HQ and sleeve-side views remain unchanged. Current approved-exception preview signatures: `polo-preview-short-v311.json`.
+
+V3.9.12 marks exactly 44 existing adult Polo MW-P01–P04 size rows Approved Size / Artwork Scale. Their V3.9.11 signatures are identical and now recorded as `adult-polo-approved-v312.json`. The seven raglan collar styles remain pending on V3.9.7, and future sizes do not inherit approval.

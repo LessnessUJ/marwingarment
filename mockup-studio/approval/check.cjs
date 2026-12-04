@@ -137,6 +137,7 @@ async function snapshot(file,codes){
 }
 const fs397=path.join(__dirname,'adult-collar-chart-v397.json');
 const targets=new Set(['polo-short','polo-short-rib','polo-long','polo-long-rib','raglan-collar-round-short','raglan-collar-v-short','raglan-polo-short','raglan-collar-round-long','raglan-collar-round-long-rib','raglan-collar-v-long','raglan-collar-v-long-rib']);
+const adultPoloApproved=new Set(['polo-short','polo-short-rib','polo-long','polo-long-rib']);
 const expected397={
  SS:[33,34,25],S:[35,36,26],M:[37,38,27],L:[39,40,28],'Free Size':[41,42,29],XL:[43,44,29],'2XL':[47,48,30],
  '3XL':[51,52,31],'4XL':[55,56,32],'5XL':[59,60,32],'6XL':[63,64,32]
@@ -155,7 +156,7 @@ const expected397={
    if(!targets.has(m))continue;
    const [min,max,len]=expected397[s]||[];
    if(min===undefined){assert.equal(row.approved,false,'Future size requires approval');continue;}
-   assert.equal(row.approved,false,'Adult collar chart still awaiting approval: '+row.code);
+   assert.equal(row.approved,adultPoloApproved.has(m),'Adult collar approval scope: '+row.code);
    assert.deepEqual(row.size,[(min+max)/2,len]);assert.equal(row.range,min+'–'+max);
    n++;
  }
@@ -169,12 +170,12 @@ const expected397={
      assert(allowedPreview.has(k.split('|')[0])&&Object.hasOwn(rows,k),'Invalid preview exception: '+k);
      assert.deepEqual({...row,digest:rows[k].digest},rows[k],'Preview exception may not change the chart: '+k);
    }
-   const grade=JSON.parse(fs.readFileSync(path.join(__dirname,'polo-preview-short-v311.json'),'utf8')).rows;
+   const grade=JSON.parse(fs.readFileSync(path.join(__dirname,'adult-polo-approved-v312.json'),'utf8')).rows;
    const gradeSizes=new Set(['SS','S','M','L','Free Size','XL','2XL','3XL','4XL','5XL','6XL']);
    assert.equal(Object.keys(grade).length,44);
    for(const [k,row] of Object.entries(grade)){
      assert(Object.hasOwn(preview,k)&&gradeSizes.has(k.split('|')[1]),'Unexpected preview-only grading: '+k);
-     assert.deepEqual({...row,digest:preview[k].digest},preview[k],'Preview grading may not change chart: '+k);
+     assert.deepEqual({...row,digest:preview[k].digest,approved:preview[k].approved},preview[k],'Preview grading may not change chart: '+k);
    }
    assert.deepEqual(changed,{...rows,...preview,...grade},'Adult collar chart or preview changed beyond scoped revisions');
  console.log('Adult collar rows verified: '+n+'; all other approved rows unchanged.');
