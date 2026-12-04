@@ -53,8 +53,10 @@ function slimFitGeom(view,center,scale=1,hem=815){
 function slimFitSleeveSpec(){const s=slimFitSize();return {w:+(s.upperArm*2.54).toFixed(2),h:+(s.armLength*2.54).toFixed(2),opening:+(s.sleeveOpening*2.54).toFixed(2)};}
 function slimFitBodyTransform(g,part){
  const s=slimFitSize(),maxW=s.chest/2*2.54,maxH=s.length*2.54;
- const px=g.bodyW/maxW,py=(g.hem-g.topY)/maxH;
- return {part,ox:g.center,oy:g.topY,ang:0,px,py,posPx:px,posPy:py,poly:g.m.bodyPoly.map(p=>pt(g,...p)),maxW,maxH};
+ // The photo is graded on two axes; only placement follows those axes.
+ // Use one geometric scale for the printed layer and its selection box.
+ const px=g.bodyW/maxW,posPy=(g.hem-g.topY)/maxH;
+ return {part,ox:g.center,oy:g.topY,ang:0,px,py:px,posPx:px,posPy,poly:g.m.bodyPoly.map(p=>pt(g,...p)),maxW,maxH};
 }
 function slimFitSleeveTrace(ctx,g,w,h,sign){
  const r=g.m.seam[sign<0?'left':'right'],edge=sign<0?-2:487;
