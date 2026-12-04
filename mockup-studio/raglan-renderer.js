@@ -110,10 +110,11 @@ function raglanGeom(view,center,scale=1,hem=815,referencePreview=false) {
   // L is a uniform photograph scale: no arbitrary slimming or widening.
   const base = L[1]*2.54*PY/(m.bottom-m.top)*scale;
   const sy = base*s[1]/L[1];
-  // New collars, L preview only: retain the native photographic aspect ratio.
-  // The measured polo size, 2D view and HQ export keep their existing calibration.
-  const nativeL=referencePreview&&state.size==='L'&&isLongCollarRaglan();
-  const sx = nativeL?sy:isLongCollarRaglan()?s[2]*2.54*PX/m.bodyW*scale:base*s[2]/L[2];
+  // Anchor the new L previews to the source photograph. Grade their X/Y
+  // independently using flat chest and body length relative to that same L.
+  const longCollar=isLongCollarRaglan(), gradedPreview=referencePreview&&longCollar;
+  const gradedL=RAGLAN_LONG_COLLAR_DIMS.L;
+  const sx = gradedPreview?sy*(s[2]/gradedL[2])*(gradedL[1]/s[1]):longCollar?s[2]*2.54*PX/m.bodyW*scale:base*s[2]/L[2];
   return {view,center,scale,m,sx,sy,x:center-m.cx*sx,y:hem-m.bottom*sy,
     hem,topY:hem-(m.bottom-m.top)*sy,collarY:hem-(m.bottom-m.collar)*sy,bodyW:m.bodyW*sx};
 }
