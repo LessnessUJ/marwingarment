@@ -1,7 +1,7 @@
 // Marwin Oversize BETA — independent size table and source-derived drop-shoulder geometry.
 const OVERSIZE_ID='oversize-crew-short';
 const OVERSIZE_SIZES=Object.freeze({L:[44,28,22,55.88],XL:[46,29,23,58.42],'2XL':[48,30,24,60.96]});
-const OVERSIZE_ASSETS={front:'./oversize-l/front.svg?v=20261204',back:'./oversize-l/back.svg?v=20261204'};
+const OVERSIZE_ASSETS={front:'./oversize-l/front.svg?v=20261204b',back:'./oversize-l/back.svg?v=20261204b'};
 const oversizeImages={};
 const isOversize=(m=model())=>m?.id===OVERSIZE_ID;
 const oversizeReady=()=>['front','back'].every(v=>oversizeImages[v]?.complete&&oversizeImages[v]?.naturalWidth>0);
@@ -40,7 +40,7 @@ function oversizeBodyTransform(g,part){
  return {part,ox:g.center,oy:g.topY,ang:0,px,py,posPx:px,posPy:py,poly:g.m.bodyPoly.map(a=>pt(g,...a)),maxW:s[3],maxH:s[1]*2.54};
 }
 function oversizeSleeveTrace(ctx,g,w,h,sign){
- const r=OVERSIZE_REFERENCE[g.view],left=sign<0,rail=r.seam[left?'left':'right'],end=r[left?'left':'right'][left?3:3];
+ const r=OVERSIZE_REFERENCE[g.view],left=sign<0,rail=r.seam[left?'left':'right'],end=r[left?'left':'right'][g.view==='front'?4:3];
  ctx.save();ctx.scale(w/683,h/773);ctx.beginPath();ctx.moveTo(left?-2:685,-2);ctx.lineTo(rail[0][0],-2);ctx.lineTo(...rail[0]);ctx.bezierCurveTo(...rail[1],...rail[2],...rail[3]);ctx.quadraticCurveTo(rail[3][0]+(left?-8:8),330,end[0],end[1]);ctx.lineTo(left?-2:685,end[1]+5);ctx.closePath();ctx.restore();
 }
 function oversizeNeckTrace(ctx,g,w,h){
