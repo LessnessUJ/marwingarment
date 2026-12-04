@@ -1,0 +1,366 @@
+{
+  "request": "Sentinel_17c1d4b809cc8191b333ad9c6b6b8935",
+  "scope": "adult polo on-screen S/M/L/XL–6XL only",
+  "rows": {
+    "polo-short|S|loose": {
+      "code": "MW-P01-S",
+      "approved": false,
+      "size": [
+        35.5,
+        26
+      ],
+      "range": "35–36",
+      "digest": "90179b0f5436e59d7e91b4a6af0658a9acfa8cb7b60d2645ec80c90dcc1a0a69"
+    },
+    "polo-short|M|loose": {
+      "code": "MW-P01-M",
+      "approved": false,
+      "size": [
+        37.5,
+        27
+      ],
+      "range": "37–38",
+      "digest": "c73b19b18b8c4f5829d87688cf794f44b31629fd20db841a0eae7cfc55227e26"
+    },
+    "polo-short|L|loose": {
+      "code": "MW-P01-L",
+      "approved": false,
+      "size": [
+        39.5,
+        28
+      ],
+      "range": "39–40",
+      "digest": "51732121d95a5298dc7e512bfc5de314fed9f93d8db57056e28b8817bbdd20a3"
+    },
+    "polo-short|XL|loose": {
+      "code": "MW-P01-XL",
+      "approved": false,
+      "size": [
+        43.5,
+        29
+      ],
+      "range": "43–44",
+      "digest": "878616b0fbbd898c8108c163c70643ac93e0c3a311dc26f927371791a1df36c6"
+    },
+    "polo-short|2XL|loose": {
+      "code": "MW-P01-2XL",
+      "approved": false,
+      "size": [
+        47.5,
+        30
+      ],
+      "range": "47–48",
+      "digest": "c7867f8df7fabc3cf08474fee70d6e038c7b1d2c2e0c14092189a65a882e38e5"
+    },
+    "polo-short|3XL|loose": {
+      "code": "MW-P01-3XL",
+      "approved": false,
+      "size": [
+        51.5,
+        31
+      ],
+      "range": "51–52",
+      "digest": "fc1570db2f02ca4429318e739184b66f4875bc0f02414c341bfbd79125265f3f"
+    },
+    "polo-short|4XL|loose": {
+      "code": "MW-P01-4XL",
+      "approved": false,
+      "size": [
+        55.5,
+        32
+      ],
+      "range": "55–56",
+      "digest": "a55d5820505f7154b30c3bdec1a1633fe9771eb07b1cf53a07d807d13728382c"
+    },
+    "polo-short|5XL|loose": {
+      "code": "MW-P01-5XL",
+      "approved": false,
+      "size": [
+        59.5,
+        32
+      ],
+      "range": "59–60",
+      "digest": "e6a84b308e72f26a1c2b0b1bdc571c80b6d970843da8fac8ffbf7c82667c5c0e"
+    },
+    "polo-short|6XL|loose": {
+      "code": "MW-P01-6XL",
+      "approved": false,
+      "size": [
+        63.5,
+        32
+      ],
+      "range": "63–64",
+      "digest": "967ef33b8a78cc4b6acd9240697e386de41882ce4afb528e2c8dfe67c4d0352d"
+    },
+    "polo-short-rib|S|loose": {
+      "code": "MW-P02-S",
+      "approved": false,
+      "size": [
+        35.5,
+        26
+      ],
+      "range": "35–36",
+      "digest": "80b9343b9328af2ce26401c638c7fb7961808308a8b499de40e3dc00d7ad6a3b"
+    },
+    "polo-short-rib|M|loose": {
+      "code": "MW-P02-M",
+      "approved": false,
+      "size": [
+        37.5,
+        27
+      ],
+      "range": "37–38",
+      "digest": "bc533be4b73aa2b907f36685d1646c179dbe8765d14a951864ba5f8dd8ad14ed"
+    },
+    "polo-short-rib|L|loose": {
+      "code": "MW-P02-L",
+      "approved": false,
+      "size": [
+        39.5,
+        28
+      ],
+      "range": "39–40",
+      "digest": "6f393b329eb232d4142a9c1ea49c6fab9fd4e1bcc16d3f597a3c4859850a871a"
+    },
+    "polo-short-rib|XL|loose": {
+      "code": "MW-P02-XL",
+      "approved": false,
+      "size": [
+        43.5,
+        29
+      ],
+      "range": "43–44",
+      "digest": "2c4ef28687a4026e632a02c4bf5f036f0ff9869f1ef082074159d277c299e3b4"
+    },
+    "polo-short-rib|2XL|loose": {
+      "code": "MW-P02-2XL",
+      "approved": false,
+      "size": [
+        47.5,
+        30
+      ],
+      "range": "47–48",
+      "digest": "e0a4ea2f0640b8c8b2d8a037ebbd35973c1c69359d9c4a66000775190706c07b"
+    },
+    "polo-short-rib|3XL|loose": {
+      "code": "MW-P02-3XL",
+      "approved": false,
+      "size": [
+        51.5,
+        31
+      ],
+      "range": "51–52",
+      "digest": "eeeec8c562ea44f9c639c0591f985097d5bbebbc439273252a074461588ffcda"
+    },
+    "polo-short-rib|4XL|loose": {
+      "code": "MW-P02-4XL",
+      "approved": false,
+      "size": [
+        55.5,
+        32
+      ],
+      "range": "55–56",
+      "digest": "bb4a0dcaa472f5213c7338578da9284b6ad220281a4f11d066cc6feb40f1eb7a"
+    },
+    "polo-short-rib|5XL|loose": {
+      "code": "MW-P02-5XL",
+      "approved": false,
+      "size": [
+        59.5,
+        32
+      ],
+      "range": "59–60",
+      "digest": "4a440c2b94ba9dca2aacd6807fe20a80a58e0c8d22a3a85dff10022c89b10ef6"
+    },
+    "polo-short-rib|6XL|loose": {
+      "code": "MW-P02-6XL",
+      "approved": false,
+      "size": [
+        63.5,
+        32
+      ],
+      "range": "63–64",
+      "digest": "2290204305870d6a6371cc7d58ee3d83373985d116e8e8c56662bbaa3f0d7341"
+    },
+    "polo-long|S|loose": {
+      "code": "MW-P03-S",
+      "approved": false,
+      "size": [
+        35.5,
+        26
+      ],
+      "range": "35–36",
+      "digest": "53b937d7330e6f24807803dca5b9731eff6dcbe1e2d45e2fb5e4dc4d9077160f"
+    },
+    "polo-long|M|loose": {
+      "code": "MW-P03-M",
+      "approved": false,
+      "size": [
+        37.5,
+        27
+      ],
+      "range": "37–38",
+      "digest": "a0dfcd12685e1366dad98d451909023c117e755478a182824ace26b71da4c946"
+    },
+    "polo-long|L|loose": {
+      "code": "MW-P03-L",
+      "approved": false,
+      "size": [
+        39.5,
+        28
+      ],
+      "range": "39–40",
+      "digest": "f0e0e298a975d1d48c34bbcffa18a6369411fe5c9549f8020e16b3efeaf73f3f"
+    },
+    "polo-long|XL|loose": {
+      "code": "MW-P03-XL",
+      "approved": false,
+      "size": [
+        43.5,
+        29
+      ],
+      "range": "43–44",
+      "digest": "99e4e5f1343bb96ff72859c32f3fbb0260cc997238f2397c7e4d733076629c3e"
+    },
+    "polo-long|2XL|loose": {
+      "code": "MW-P03-2XL",
+      "approved": false,
+      "size": [
+        47.5,
+        30
+      ],
+      "range": "47–48",
+      "digest": "fb431ce5c4b333ae81e104eeeabe02de118712125a91548a24e19c37bd8cd035"
+    },
+    "polo-long|3XL|loose": {
+      "code": "MW-P03-3XL",
+      "approved": false,
+      "size": [
+        51.5,
+        31
+      ],
+      "range": "51–52",
+      "digest": "31a24bc9342de73e5bc8d77dd10939e5495c7d1ba8508de3d56c2535c4d30f98"
+    },
+    "polo-long|4XL|loose": {
+      "code": "MW-P03-4XL",
+      "approved": false,
+      "size": [
+        55.5,
+        32
+      ],
+      "range": "55–56",
+      "digest": "8dc3de5b1a51e0de3d83e5fef829b4e760aec6033e0e079858d19dfeef563e26"
+    },
+    "polo-long|5XL|loose": {
+      "code": "MW-P03-5XL",
+      "approved": false,
+      "size": [
+        59.5,
+        32
+      ],
+      "range": "59–60",
+      "digest": "6af37760b908f339f98407f72b4f30734ee6bd5e3411ebfea72f563902468730"
+    },
+    "polo-long|6XL|loose": {
+      "code": "MW-P03-6XL",
+      "approved": false,
+      "size": [
+        63.5,
+        32
+      ],
+      "range": "63–64",
+      "digest": "eeb7a06bd4815b19ec7cd31dc79811d36f1e22298677275957c8c0d507cf4f7a"
+    },
+    "polo-long-rib|S|loose": {
+      "code": "MW-P04-S",
+      "approved": false,
+      "size": [
+        35.5,
+        26
+      ],
+      "range": "35–36",
+      "digest": "c41a018d3fd307e08e7c9df1f54584ea2e08256a1ce60153a06903e42327fb9f"
+    },
+    "polo-long-rib|M|loose": {
+      "code": "MW-P04-M",
+      "approved": false,
+      "size": [
+        37.5,
+        27
+      ],
+      "range": "37–38",
+      "digest": "e00e79bd7cc88c36d388f41ff389943b347f1fc1a291d26992a125265d4b6157"
+    },
+    "polo-long-rib|L|loose": {
+      "code": "MW-P04-L",
+      "approved": false,
+      "size": [
+        39.5,
+        28
+      ],
+      "range": "39–40",
+      "digest": "df20b94a962506c9ae253ff02b50004c31396b1b12d7a9926786273054615299"
+    },
+    "polo-long-rib|XL|loose": {
+      "code": "MW-P04-XL",
+      "approved": false,
+      "size": [
+        43.5,
+        29
+      ],
+      "range": "43–44",
+      "digest": "3a4aff9f9395072e6c9dc27bca8e23e7b9a93fa63f6de14c3e4c07e94ff6ceac"
+    },
+    "polo-long-rib|2XL|loose": {
+      "code": "MW-P04-2XL",
+      "approved": false,
+      "size": [
+        47.5,
+        30
+      ],
+      "range": "47–48",
+      "digest": "a04b7bd8549be27957d6b9f35e1f60852b20957950a193c9cd3718ae72685acc"
+    },
+    "polo-long-rib|3XL|loose": {
+      "code": "MW-P04-3XL",
+      "approved": false,
+      "size": [
+        51.5,
+        31
+      ],
+      "range": "51–52",
+      "digest": "4163b42744be7f6bdb857e39e60b800aefab72c43290dd27328ecc608676a3c1"
+    },
+    "polo-long-rib|4XL|loose": {
+      "code": "MW-P04-4XL",
+      "approved": false,
+      "size": [
+        55.5,
+        32
+      ],
+      "range": "55–56",
+      "digest": "d9061faae15711740a523eedca33581acb791b421a68dd6271f31e875b45180c"
+    },
+    "polo-long-rib|5XL|loose": {
+      "code": "MW-P04-5XL",
+      "approved": false,
+      "size": [
+        59.5,
+        32
+      ],
+      "range": "59–60",
+      "digest": "ce4ff218b6a38d9ac5b55bb78c9eaf6e92fefff8f96b2cbe017460c044a24adb"
+    },
+    "polo-long-rib|6XL|loose": {
+      "code": "MW-P04-6XL",
+      "approved": false,
+      "size": [
+        63.5,
+        32
+      ],
+      "range": "63–64",
+      "digest": "ed9a17a784f2f295d1d025ddba933536941f1541d0fce77f872a940cd2e6c97c"
+    }
+  }
+}
