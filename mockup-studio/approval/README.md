@@ -15,3 +15,5 @@ This compares approved size rows, body and sleeve geometry, and artwork placemen
 V3.9.7 authorizes a narrow exception for the 11 adult-collar models only (P01–P04 and R03–R09), all sizes in the new chart. Keep the prior approval snapshot intact. The new scoped chart and geometry snapshot lives in `adult-collar-chart-v397.json`; every other previous row must still match the original snapshot. The updated size rows are pending review, not silently re-approved.
 
 V3.9.8 scopes a separate preview-only exception to adult Polo MW-P01–P04 (chooser and front/back workspace). The 44 reviewed preview signatures are in `polo-preview-v398.json`. Compare original HQ, 2D and sleeve-side transforms before amending this snapshot. Keep the original size chart and the prior adult collar snapshot intact.
+
+V3.9.9 scopes preview-only L photo proportions and grading to adult Polo MW-P01–P04 for S, M, L and XL–6XL. The 36 current preview signatures are in `polo-preview-grade-v399.json`. SS and Free Size Preview and all actual production size rows, 2D/HQ and side views remain unchanged.

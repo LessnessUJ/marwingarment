@@ -169,6 +169,13 @@ const expected397={
      assert(allowedPreview.has(k.split('|')[0])&&Object.hasOwn(rows,k),'Invalid preview exception: '+k);
      assert.deepEqual({...row,digest:rows[k].digest},rows[k],'Preview exception may not change the chart: '+k);
    }
-   assert.deepEqual(changed,{...rows,...preview},'Adult collar chart or preview changed beyond scoped revisions');
+   const grade=JSON.parse(fs.readFileSync(path.join(__dirname,'polo-preview-grade-v399.json'),'utf8')).rows;
+   const gradeSizes=new Set(['S','M','L','XL','2XL','3XL','4XL','5XL','6XL']);
+   assert.equal(Object.keys(grade).length,36);
+   for(const [k,row] of Object.entries(grade)){
+     assert(Object.hasOwn(preview,k)&&gradeSizes.has(k.split('|')[1]),'Unexpected preview-only grading: '+k);
+     assert.deepEqual({...row,digest:preview[k].digest},preview[k],'Preview grading may not change chart: '+k);
+   }
+   assert.deepEqual(changed,{...rows,...preview,...grade},'Adult collar chart or preview changed beyond scoped revisions');
  console.log('Adult collar rows verified: '+n+'; all other approved rows unchanged.');
 })().catch(e=>{console.error(e);process.exit(1)});
