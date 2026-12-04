@@ -169,9 +169,9 @@ const expected397={
      assert(allowedPreview.has(k.split('|')[0])&&Object.hasOwn(rows,k),'Invalid preview exception: '+k);
      assert.deepEqual({...row,digest:rows[k].digest},rows[k],'Preview exception may not change the chart: '+k);
    }
-   const grade=JSON.parse(fs.readFileSync(path.join(__dirname,'polo-preview-placket-v310.json'),'utf8')).rows;
-   const gradeSizes=new Set(['S','M','L','XL','2XL','3XL','4XL','5XL','6XL']);
-   assert.equal(Object.keys(grade).length,36);
+   const grade=JSON.parse(fs.readFileSync(path.join(__dirname,'polo-preview-short-v311.json'),'utf8')).rows;
+   const gradeSizes=new Set(['SS','S','M','L','Free Size','XL','2XL','3XL','4XL','5XL','6XL']);
+   assert.equal(Object.keys(grade).length,44);
    for(const [k,row] of Object.entries(grade)){
      assert(Object.hasOwn(preview,k)&&gradeSizes.has(k.split('|')[1]),'Unexpected preview-only grading: '+k);
      assert.deepEqual({...row,digest:preview[k].digest},preview[k],'Preview grading may not change chart: '+k);
