@@ -285,10 +285,7 @@ function raglanCustomPlacket(ctx,g,im,p,o) {
 function raglanPocket(ctx,g,im,o){
   if(g.view!=='front'||o.pocket==='none')return;
   const side=o.pocket==='left'?1:-1,m=g.m,w=m.bodyW*.28,h=w*1.13,x=m.cx+side*m.bodyW*.29-w/2,y=m.top+(m.bottom-m.top)*.255;
-  const p=new Path2D();p.moveTo(x,y);p.lineTo(x+w,y);p.lineTo(x+w*.94,y+h*.8);p.lineTo(x+w*.50,y+h);p.lineTo(x+w*.06,y+h*.8);p.closePath();
-  ctx.save();ctx.shadowColor='#15223855';ctx.shadowBlur=3;ctx.shadowOffsetY=2;ctx.fillStyle=state.color;ctx.fill(p);ctx.restore();
-  raglanSourcePaint(ctx,im,p,state.color);ctx.strokeStyle='#2a354948';ctx.lineWidth=1.4;ctx.stroke(p);
-  ctx.save();ctx.clip(p);ctx.beginPath();ctx.moveTo(x+2,y+9);ctx.lineTo(x+w-2,y+9);ctx.strokeStyle='#ffffff80';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+  drawAdultPoloPocket(ctx,x,y,w,h,pieceColor('body'),(path)=>raglanSourcePaint(ctx,im,path,pieceColor('body')));
 }
 function drawRaglanOptions(ctx,g,im) {
   const o=poloOptions(),paths=g.m.raglanPaths,hasCollar=!!paths.collar;
